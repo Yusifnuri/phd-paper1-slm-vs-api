@@ -1,0 +1,1850 @@
+{
+ "configs": {
+  "05510e777949c7ea253847811f393c6d058e720ca8ead5d3b3fad789791cabec": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r2 pool=random",
+   "task": "banking77"
+  },
+  "083c90f57dd9c55386cf9ea4a17cc90d165dbd2352e767adee072ce14911e902": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 101
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r1 pool=stratified",
+   "task": "banking77"
+  },
+  "0a58623c819eab06d727b482088cca6fae6b91f69343a7c6393661d3585ec47e": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r1 pool=stratified",
+   "task": "banking77"
+  },
+  "0aa6b356efa737e298fbe7ab23fe389c70ff9d79e1a35600c872dd7d5f7889e7": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 101
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r1 pool=random",
+   "task": "banking77"
+  },
+  "1016e05128a99ad0b4e35102ec6c2cf3e44c03741049256140da89cb6c0bd4f7": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 104
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r4 pool=stratified",
+   "task": "banking77"
+  },
+  "2464c2b91391b2bbca44317c0c2eaeddec35b741035ab9c682bef4bcdc118914": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 102
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r2 pool=random",
+   "task": "banking77"
+  },
+  "2558a5db34fd407656eeff7b6bb3dcc0bed5308002748600d0af9cb0f25cfab2": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 103
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r3 pool=random",
+   "task": "banking77"
+  },
+  "3923c945708d33f1b3806e6da6f9d50e978a0726858e04a93161ee269beeeaf8": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 7,
+    "replicate": 7,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 107
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r7 pool=stratified",
+   "task": "banking77"
+  },
+  "3ebb256445ae3ef914d813ef68521442f4e82956a07d6d045120752e92b9519b": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 8,
+    "replicate": 8,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 108
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r8 pool=stratified",
+   "task": "banking77"
+  },
+  "58651543f08c829a9982d93c4fd50884de9fb68eb21e43b2455a633dd5c540d7": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 105
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r5 pool=stratified",
+   "task": "banking77"
+  },
+  "64ac361f880c6861df9e6856637ffa5b1a8e6a7afb022c09c36890fd6786e58c": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 101
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r1 pool=random",
+   "task": "banking77"
+  },
+  "64c1b7afeed39666ca048c96dbc04d86a3087422d8d8f8e5ecbfee5311f6f4ef": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 103
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r3 pool=random",
+   "task": "banking77"
+  },
+  "656097b958dcb430a1724254ca4d6e8dab5cb436d6f379bb4999d6f9fcbc688b": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 104
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r4 pool=stratified",
+   "task": "banking77"
+  },
+  "6564b625cc9a8176033ccc8eead997a09efd896eaacb4e99a80a4540c4e13078": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 105
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r5 pool=random",
+   "task": "banking77"
+  },
+  "65ecd6c2ef97e8736ba548499a9dad67aef5235a0ce3418e5c3d72a5b7dcd096": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 103
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r3 pool=stratified",
+   "task": "banking77"
+  },
+  "6c6bff2648f6f7794b76b576742f9d2923ed8c671e245c75b579036549ad90df": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 102
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r2 pool=stratified",
+   "task": "banking77"
+  },
+  "74c72267e0d301c6120f608629a64dc4acc4a8430c78d38980b62364af6fccee": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 102
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r2 pool=random",
+   "task": "banking77"
+  },
+  "77090a0da0fa271b79cf32c8b86c534e606139dacd6dc7f781b025d0809760ce": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 102
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r2 pool=random",
+   "task": "banking77"
+  },
+  "771226ee47d7ce6b257dbd4367f71bab4b3bdfd42e55c2e06f374c1a83eaee8f": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 6,
+    "replicate": 6,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 106
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r6 pool=stratified",
+   "task": "banking77"
+  },
+  "79e237b028a40f11e355ead13b02b737a0d3107311ec02622d53b5614191a7ba": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 103
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r3 pool=random",
+   "task": "banking77"
+  },
+  "7b6d5181b6a0dc87b7f5e14d23b6d228db19e5bfe35c4988e385591cdc6567e6": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 7,
+    "replicate": 7,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 107
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r7 pool=stratified",
+   "task": "banking77"
+  },
+  "855af8cfbbf8fcb654292788a6c73f069540a09cdc1e0046f0fc35dc2b19c878": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r3 pool=random",
+   "task": "banking77"
+  },
+  "8e99a77758fdc88b7956ddc0dc414dffc5ac3c63537082e93e1691725dc2eff4": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 8,
+    "replicate": 8,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 108
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r8 pool=random",
+   "task": "banking77"
+  },
+  "9053256d4100e59177c88a39421b3b9a36df60b708b88041d4bebbfda46c8f11": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 103
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r3 pool=stratified",
+   "task": "banking77"
+  },
+  "95fce97eb2a51e17b4c8393d79d11845f53f1c506191fa6b10c6bed6d938ee28": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r1 pool=random",
+   "task": "banking77"
+  },
+  "991a54334cc1a30cde19e82fb016e297189349a1b49501e851a6ba6e4c7e95ed": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 101
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r1 pool=random",
+   "task": "banking77"
+  },
+  "9ed715229a8f1792b7b4c7d08aa4f432237e4fd20bf5dad882bffc0d1617f362": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 105
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r5 pool=stratified",
+   "task": "banking77"
+  },
+  "a6be55a62280990ab68c4cbe5d3b9060621c1a2bd9b4ce368003f55bae802900": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 6,
+    "replicate": 6,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 106
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r6 pool=stratified",
+   "task": "banking77"
+  },
+  "ade7466a2144f48b7ce8aff496ef0ad20a49e5a55ed8c4f80a4ec9a38debc21a": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 7,
+    "replicate": 7,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 107
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r7 pool=random",
+   "task": "banking77"
+  },
+  "b2581ed3fdd2d96aa6eb9af77e045350ed96a5c63809159e3c031d25f2715c0a": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 105
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r5 pool=stratified",
+   "task": "banking77"
+  },
+  "bc2c26f4496711583a13ead184cbd67b80aa92083189c1d185a3c66bf8ac45be": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 7,
+    "replicate": 7,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 107
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r7 pool=stratified",
+   "task": "banking77"
+  },
+  "c4ba9e95b591fe202cc715a90f6e23af7eac68a3944b0a843461b8300a9632dd": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 6,
+    "replicate": 6,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 106
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r6 pool=stratified",
+   "task": "banking77"
+  },
+  "cb2ac9e63f8da0c5344bb8f23a7300c5de8dc1cfd3dfb048da5efd4e7c7d90a6": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 8,
+    "replicate": 8,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 108
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r8 pool=stratified",
+   "task": "banking77"
+  },
+  "d4d4c23a9b56398900c0e54c7d1f4fff5d44cd5d5ecdb4787d1025256e67b0c2": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r3 pool=stratified",
+   "task": "banking77"
+  },
+  "dbe45f3b940a75d5ee02c8c0c7ad1234f4bf7302632eb318ac07d5da51b0b8c9": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r2 pool=stratified",
+   "task": "banking77"
+  },
+  "e77d2b0d1aa008de8997a7b07dd6ccfd80bf0d13e07e9a0e3d7383677b10b724": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 6,
+    "replicate": 6,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 106
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r6 pool=random",
+   "task": "banking77"
+  },
+  "ec394ef37230b32a579d6c06e7a65235e440f04b096380fceca57d9b236138bf": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "decoding": "free",
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 8,
+     "ks": [
+      4,
+      8,
+      16,
+      32,
+      64
+     ],
+     "max_new_tokens": 32,
+     "model": "Qwen/Qwen3-4B-Instruct-2507",
+     "per_k": {
+      "16": 0.79,
+      "32": 0.78,
+      "4": 0.79,
+      "64": 0.79,
+      "8": 0.805
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "technique": "icl_retrieved",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.805,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200,
+     "zero_shot_system_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383"
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 8,
+    "replicate": 8,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 108
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified r8 pool=stratified",
+   "task": "banking77"
+  },
+  "f7bed6cd418d1c95dd1df76bd5bfabee4fbe16ef1eb64edf463d204cbc2dd9f2": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 104
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r4 pool=stratified",
+   "task": "banking77"
+  },
+  "f86916cdd2d4fa593d453dff15b02ecc242ea09e3a7368defffd0a3fbfbe9f2a": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 16,
+     "epochs_star": 10.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0004,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "8ce893e0d9fb5f3417f93055ff8da466a982d473cf2d7da712941fed24c573b9",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 630,
+     "stop_step": 630,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T16:10:29Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.881,
+     "val_hash": "6cee7dca016d47900c747d5769d1295ad2f2f3aeb6452a88da0968c45e657572",
+     "val_loss": 0.14303491252647685,
+     "val_size": 1000
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random",
+    "arm_sampling": "random",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 1000,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 104
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random r4 pool=random",
+   "task": "banking77"
+  },
+  "fa3f9d68ed69ddc78d276bc411c6a93c61f505e789aee83db6b04f07935bb960": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "k": 1,
+     "ks": [
+      1,
+      5,
+      16
+     ],
+     "per_k": {
+      "1": 0.67,
+      "16": 0.55,
+      "5": 0.645
+     },
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "tuning_replicate": 0,
+     "val_accuracy": 0.67,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_size": 200
+    },
+    "arm_key": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "knn",
+    "train_seed": 102
+   },
+   "note": "banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified r2 pool=stratified",
+   "task": "banking77"
+  },
+  "fb7283d624c4b48d202b62b753c14c38fafd4d45ad3c1b5dfc8532828445b495": {
+   "arm_family": "A",
+   "config": {
+    "arm": {
+     "at_grid_edge": null,
+     "dropped_over_cap": [],
+     "effective_batch": 10,
+     "epochs_star": 8.0,
+     "gen_size": null,
+     "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+     "lr": 0.0002,
+     "lr_grid": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0004,
+      0.0008
+     ],
+     "max_length": 1024,
+     "metric": "accuracy",
+     "n_trials": 5,
+     "pool_hash": "3522ede0c04655ab8b9edbb478b57c93bbd9b425dfc6a582bcd678bd01f279bd",
+     "pool_seed": 0,
+     "s_min": 200,
+     "schedule_steps": 200,
+     "stop_step": 160,
+     "task": "banking77",
+     "timestamp_utc": "2026-11-28T14:57:18Z",
+     "train_seed": 100,
+     "tuning_replicate": 0,
+     "val_accuracy": 0.755,
+     "val_hash": "bb63cbb56015f204f5ec0e4caa31e0fb82ed56c98b4d6b15dd0d59565e639aa3",
+     "val_loss": 0.28540107129094244,
+     "val_size": 200
+    },
+    "arm_key": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "lora",
+    "train_seed": 101
+   },
+   "note": "banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified r1 pool=stratified",
+   "task": "banking77"
+  }
+ },
+ "frozen_arms_sha256": "c7057df4f02a7dd69b6af4a19ba5966d2f47b1a8943dc93fa147311bd4e7270b",
+ "schema": 1
+}

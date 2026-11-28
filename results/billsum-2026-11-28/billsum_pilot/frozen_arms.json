@@ -1,0 +1,29 @@
+{
+ "billsum|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|random": {
+  "at_grid_edge": "high",
+  "decoding": "free",
+  "embedder": null,
+  "k": 3,
+  "ks": [
+   1,
+   2,
+   3
+  ],
+  "max_new_tokens": 1024,
+  "metric": "rouge_l",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "per_k": {
+   "1": 0.30660524144392265,
+   "2": 0.31551409941108194,
+   "3": 0.3266721614889921
+  },
+  "pool_hash": "391249fa0ca05e8baa58f95fd04c6ce4c79fc66fe70bb693fd8b5b8aa721e8de",
+  "retriever": "tfidf",
+  "technique": "icl_retrieved",
+  "tuning_replicate": 0,
+  "val_hash": "77caa4b38048b7acc1155183a22ad701b78adc4c813585ada51230aa83ac4cfb",
+  "val_rouge_l": 0.3266721614889921,
+  "val_size": 200,
+  "zero_shot_system_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58"
+ }
+}

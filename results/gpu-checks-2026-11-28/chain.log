@@ -1,0 +1,277 @@
+=== knn_tune 14:44:10
+[knn] tuned banking77|knn:BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a|knn|n200|stratified k=1 val_acc=0.6700
+=== icl_tune 14:44:21
+INFO 11-28 14:44:29 [utils.py:253] non-default args: {'max_model_len': 8192, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': 'Qwen/Qwen3-4B-Instruct-2507'}
+WARNING 11-28 14:44:30 [arg_utils.py:1181] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 11-28 14:44:37 [model.py:514] Resolved architecture: Qwen3ForCausalLM
+INFO 11-28 14:44:37 [model.py:1661] Using max model len 8192
+INFO 11-28 14:44:40 [scheduler.py:230] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 11-28 14:44:42 [core.py:93] Initializing a V1 LLM engine (v0.13.0) with config: model='Qwen/Qwen3-4B-Instruct-2507', speculative_config=None, tokenizer='Qwen/Qwen3-4B-Instruct-2507', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=Qwen/Qwen3-4B-Instruct-2507, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
+INFO 11-28 14:44:42 [parallel_state.py:1203] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.18.0.3:37311 backend=nccl
+INFO 11-28 14:44:42 [parallel_state.py:1411] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+INFO 11-28 14:44:42 [gpu_model_runner.py:3562] Starting to load model Qwen/Qwen3-4B-Instruct-2507...
+INFO 11-28 14:44:58 [cuda.py:351] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  33% Completed | 1/3 [00:00<00:01,  1.15it/s]
+Loading safetensors checkpoint shards:  67% Completed | 2/3 [00:35<00:20, 20.62s/it]
+Loading safetensors checkpoint shards: 100% Completed | 3/3 [01:09<00:00, 26.89s/it]
+Loading safetensors checkpoint shards: 100% Completed | 3/3 [01:09<00:00, 23.22s/it]
+
+INFO 11-28 14:46:09 [default_loader.py:308] Loading weights took 69.80 seconds
+INFO 11-28 14:46:10 [gpu_model_runner.py:3659] Model loading took 7.6065 GiB memory and 86.254333 seconds
+INFO 11-28 14:46:15 [backends.py:643] Using cache directory: /home/jovyan/.cache/vllm/torch_compile_cache/a1cd4d5f89/rank_0_0/backbone for vLLM's torch.compile
+INFO 11-28 14:46:15 [backends.py:703] Dynamo bytecode transform time: 5.32 s
+INFO 11-28 14:46:24 [backends.py:261] Cache the graph of compile range (1, 16384) for later use
+INFO 11-28 14:46:29 [backends.py:278] Compiling a graph for compile range (1, 16384) takes 10.54 s
+INFO 11-28 14:46:29 [monitor.py:34] torch.compile takes 15.86 s in total
+INFO 11-28 14:46:31 [gpu_worker.py:375] Available KV cache memory: 105.46 GiB
+INFO 11-28 14:46:31 [kv_cache_utils.py:1291] GPU KV cache size: 767,936 tokens
+INFO 11-28 14:46:31 [kv_cache_utils.py:1296] Maximum concurrency for 8,192 tokens per request: 93.74x
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:01, 26.96it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:01, 28.63it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 27.97it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:01, 28.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 27.51it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:00<00:01, 25.81it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:00<00:01, 26.13it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:00<00:01, 25.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:00, 25.33it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:00, 24.96it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 24.55it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:01<00:00, 24.18it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 24.09it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:01<00:00, 24.72it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 25.29it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:01<00:00, 25.57it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 26.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 25.74it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   8%|▊         | 4/51 [00:00<00:01, 34.08it/s]Capturing CUDA graphs (decode, FULL):  16%|█▌        | 8/51 [00:00<00:01, 36.32it/s]Capturing CUDA graphs (decode, FULL):  24%|██▎       | 12/51 [00:00<00:01, 37.06it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 16/51 [00:00<00:00, 37.77it/s]Capturing CUDA graphs (decode, FULL):  39%|███▉      | 20/51 [00:00<00:00, 37.86it/s]Capturing CUDA graphs (decode, FULL):  47%|████▋     | 24/51 [00:00<00:00, 37.94it/s]Capturing CUDA graphs (decode, FULL):  55%|█████▍    | 28/51 [00:00<00:00, 37.47it/s]Capturing CUDA graphs (decode, FULL):  63%|██████▎   | 32/51 [00:00<00:00, 37.41it/s]Capturing CUDA graphs (decode, FULL):  71%|███████   | 36/51 [00:00<00:00, 37.24it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 40/51 [00:01<00:00, 37.31it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▋ | 44/51 [00:01<00:00, 37.34it/s]Capturing CUDA graphs (decode, FULL):  94%|█████████▍| 48/51 [00:01<00:00, 37.50it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:01<00:00, 37.35it/s]
+INFO 11-28 14:46:36 [gpu_model_runner.py:4587] Graph capturing finished in 4 secs, took 0.70 GiB
+INFO 11-28 14:46:36 [core.py:259] init engine (profile, create kv cache, warmup model) took 26.04 seconds
+INFO 11-28 14:46:36 [llm.py:360] Supported tasks: ('generate',)
+INFO 11-28 14:46:38 [chat_utils.py:590] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[icl] tuned banking77|Qwen/Qwen3-4B-Instruct-2507|icl_retrieved|n200|stratified k=8 val_acc=0.8050
+[rank0]:[W1128 14:46:50.206018886 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+=== ft_tune_200 14:46:50
+[tune] Qwen3-4B-Instruct-2507__lora__n200__seed100__pool0__strat__tune metric=accuracy grid=[5e-05, 0.0001, 0.0002, 0.0004, 0.0008] schedule=200 checkpoints=[40, 80, 120, 160, 200] val=200
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.15it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[tune] lr=5e-05 step=40 acc=0.6650 loss=0.2093
+[tune] lr=5e-05 step=80 acc=0.7300 loss=0.1822
+[tune] lr=5e-05 step=120 acc=0.7150 loss=0.2317
+[tune] lr=5e-05 step=160 acc=0.7100 loss=0.2588 -> stop
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.48it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.14it/s]
+[tune] lr=0.0001 step=40 acc=0.7300 loss=0.1714
+[tune] lr=0.0001 step=80 acc=0.7350 loss=0.2096
+[tune] lr=0.0001 step=120 acc=0.7300 loss=0.2525
+[tune] lr=0.0001 step=160 acc=0.7350 loss=0.2903 -> stop
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.43it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.13it/s]
+[tune] lr=0.0002 step=40 acc=0.7250 loss=0.1665
+[tune] lr=0.0002 step=80 acc=0.7400 loss=0.1904
+[tune] lr=0.0002 step=120 acc=0.7500 loss=0.2493
+[tune] lr=0.0002 step=160 acc=0.7550 loss=0.2854
+[tune] lr=0.0002 step=200 acc=0.7550 loss=0.2892
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.43it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.13it/s]
+[tune] lr=0.0004 step=40 acc=0.7350 loss=0.1903
+[tune] lr=0.0004 step=80 acc=0.7400 loss=0.2777
+[tune] lr=0.0004 step=120 acc=0.7450 loss=0.2724
+[tune] lr=0.0004 step=160 acc=0.7450 loss=0.3289
+[tune] lr=0.0004 step=200 acc=0.7450 loss=0.3366 -> stop
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.48it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.43it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.12it/s]
+[tune] lr=0.0008 step=40 acc=0.6450 loss=0.3014
+[tune] lr=0.0008 step=80 acc=0.6650 loss=0.2718
+[tune] lr=0.0008 step=120 acc=0.7200 loss=0.2471
+[tune] lr=0.0008 step=160 acc=0.7200 loss=0.3342
+[tune] lr=0.0008 step=200 acc=0.7300 loss=0.3421
+[tune] frozen banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n200|stratified: lr=0.0002 stop_step=160 (epochs* 8.00) val_acc=0.7550 edge=None
+=== repeats_200 14:57:20
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat lr=0.0002 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.43it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.13it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at /home/jovyan/vault/Defaukt/paper1/code-792322d5803437e3b00871301ec36ceaf6fbc77d/runs/checks/repeat_n200/repeat1/checkpoints/Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat: train 70.7s, peak 53.3 GB, acc 0.7800
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat lr=0.0002 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.14it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at /home/jovyan/vault/Defaukt/paper1/code-792322d5803437e3b00871301ec36ceaf6fbc77d/runs/checks/repeat_n200/repeat2/checkpoints/Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat: train 70.7s, peak 53.3 GB, acc 0.7700
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat lr=0.0002 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.47it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.42it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.11it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at /home/jovyan/vault/Defaukt/paper1/code-792322d5803437e3b00871301ec36ceaf6fbc77d/runs/checks/repeat_n200/repeat3/checkpoints/Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat: train 70.7s, peak 53.3 GB, acc 0.7790
+{
+ "run_id": "Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat",
+ "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+ "repeats": 3,
+ "accuracy": {
+  "values": [
+   0.78,
+   0.77,
+   0.779
+  ],
+  "mean": 0.7763333333333334,
+  "sd": 0.005507570547286107,
+  "range": 0.010000000000000009
+ },
+ "val_loss": {
+  "values": [
+   0.3027565182604467,
+   0.3054327663259055,
+   0.31196543737565324
+  ],
+  "mean": 0.30671824065400183,
+  "sd": 0.004737127927737454,
+  "range": 0.009208919115206549
+ }
+}
+=== ft_tune_1000 15:03:38
+[tune] Qwen3-4B-Instruct-2507__lora__n1000__seed100__pool0__tune metric=accuracy grid=[5e-05, 0.0001, 0.0002, 0.0004, 0.0008] schedule=630 checkpoints=[126, 252, 378, 504, 630] val=1000
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.14it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[tune] lr=5e-05 step=126 acc=0.7990 loss=0.1236
+[tune] lr=5e-05 step=252 acc=0.8140 loss=0.1229
+[tune] lr=5e-05 step=378 acc=0.8310 loss=0.1561
+=== ft_tune_1000 15:17:29
+[tune] Qwen3-4B-Instruct-2507__lora__n1000__seed100__pool0__tune metric=accuracy grid=[5e-05, 0.0001, 0.0002, 0.0004, 0.0008] schedule=630 checkpoints=[126, 252, 378, 504, 630] val=1000
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.15it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[tune] lr=5e-05 step=126 acc=0.7960 loss=0.1228
+[tune] lr=5e-05 step=252 acc=0.8100 loss=0.1232
+[tune] lr=5e-05 step=378 acc=0.8310 loss=0.1552
+[tune] lr=5e-05 step=504 acc=0.8340 loss=0.1720
+[tune] lr=5e-05 step=630 acc=0.8350 loss=0.1776
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.16it/s]
+[tune] lr=0.0001 step=126 acc=0.8020 loss=0.1153
+[tune] lr=0.0001 step=252 acc=0.8280 loss=0.1238
+[tune] lr=0.0001 step=378 acc=0.8550 loss=0.1546
+[tune] lr=0.0001 step=504 acc=0.8520 loss=0.1776
+[tune] lr=0.0001 step=630 acc=0.8540 loss=0.1815 -> stop
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.14it/s]
+[tune] lr=0.0002 step=126 acc=0.8090 loss=0.1178
+[tune] lr=0.0002 step=252 acc=0.8500 loss=0.1178
+[tune] lr=0.0002 step=378 acc=0.8500 loss=0.1487
+[tune] lr=0.0002 step=504 acc=0.8550 loss=0.1755
+[tune] lr=0.0002 step=630 acc=0.8560 loss=0.1785
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.15it/s]
+[tune] lr=0.0004 step=126 acc=0.7990 loss=0.1384
+[tune] lr=0.0004 step=252 acc=0.8380 loss=0.1105
+[tune] lr=0.0004 step=378 acc=0.8690 loss=0.1216
+[tune] lr=0.0004 step=504 acc=0.8800 loss=0.1406
+[tune] lr=0.0004 step=630 acc=0.8810 loss=0.1430
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.51it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.46it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.17it/s]
+[tune] lr=0.0008 step=126 acc=0.6270 loss=0.2767
+[tune] lr=0.0008 step=252 acc=0.7970 loss=0.1735
+[tune] lr=0.0008 step=378 acc=0.8470 loss=0.1238
+[tune] lr=0.0008 step=504 acc=0.8670 loss=0.1367
+[tune] lr=0.0008 step=630 acc=0.8690 loss=0.1394
+[tune] frozen banking77|Qwen/Qwen3-4B-Instruct-2507|lora|n1000|random: lr=0.0004 stop_step=630 (epochs* 10.00) val_acc=0.8810 edge=None
+=== repeats_1000 16:10:30
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 lr=0.0004 schedule=630 steps=630 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.14it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at /home/jovyan/vault/Defaukt/paper1/code-792322d5803437e3b00871301ec36ceaf6fbc77d/runs/checks/repeat_n1000/repeat1/checkpoints/Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1: train 433.8s, peak 81.0 GB, acc 0.8690
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 lr=0.0004 schedule=630 steps=630 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.48it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.42it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.12it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at /home/jovyan/vault/Defaukt/paper1/code-792322d5803437e3b00871301ec36ceaf6fbc77d/runs/checks/repeat_n1000/repeat2/checkpoints/Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1: train 433.6s, peak 81.0 GB, acc 0.8560
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 lr=0.0004 schedule=630 steps=630 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.49it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.44it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.15it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at /home/jovyan/vault/Defaukt/paper1/code-792322d5803437e3b00871301ec36ceaf6fbc77d/runs/checks/repeat_n1000/repeat3/checkpoints/Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1: train 433.2s, peak 81.0 GB, acc 0.8600
+{
+ "run_id": "Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1",
+ "git_commit": "792322d5803437e3b00871301ec36ceaf6fbc77d",
+ "repeats": 3,
+ "accuracy": {
+  "values": [
+   0.869,
+   0.856,
+   0.86
+  ],
+  "mean": 0.8616666666666667,
+  "sd": 0.006658328118479399,
+  "range": 0.013000000000000012
+ },
+ "val_loss": {
+  "values": [
+   0.14443636560815631,
+   0.14750111842403404,
+   0.15543923636816356
+  ],
+  "mean": 0.14912557346678465,
+  "sd": 0.00567846210516492,
+  "range": 0.01100287076000725
+ }
+}
+=== dry_runs 16:35:00
+wrote runs/checks/final_configs.json: 41 configurations (commit it before the arms tag)
+=== dry_knn 16:35:00
+{
+ "status": "ok",
+ "config_hash": "083c90f57dd9c55386cf9ea4a17cc90d165dbd2352e767adee072ce14911e902",
+ "run_id": "bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a__knn__n200__seed101__pool1__strat",
+ "split": "validation-dryrun",
+ "ledger_run_id": "ba2565e64ae14f19bf0e014b983c1ddf",
+ "n_eval": 1000,
+ "n_unparseable": 0,
+ "accuracy": 0.73,
+ "predictions": "083c90f57dd9c553__bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a__knn__n200__seed101__pool1__strat.jsonl",
+ "adapter_sha256": null,
+ "git_commit": "adfd1501ea66c8ea79ffc4e24a4a573dc283d86b",
+ "timestamp_utc": "2026-11-28T16:35:09Z"
+}
+=== dry_icl_retrieved 16:35:10
+INFO 11-28 16:35:18 [utils.py:253] non-default args: {'max_model_len': 8192, 'gpu_memory_utilization': 0.85, 'disable_log_stats': True, 'model': 'Qwen/Qwen3-4B-Instruct-2507'}
+WARNING 11-28 16:35:18 [arg_utils.py:1181] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 11-28 16:35:26 [model.py:514] Resolved architecture: Qwen3ForCausalLM
+INFO 11-28 16:35:26 [model.py:1661] Using max model len 8192
+INFO 11-28 16:35:29 [scheduler.py:230] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 11-28 16:35:30 [core.py:93] Initializing a V1 LLM engine (v0.13.0) with config: model='Qwen/Qwen3-4B-Instruct-2507', speculative_config=None, tokenizer='Qwen/Qwen3-4B-Instruct-2507', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False), seed=0, served_model_name=Qwen/Qwen3-4B-Instruct-2507, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False}, 'local_cache_dir': None}
+INFO 11-28 16:35:31 [parallel_state.py:1203] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.18.0.3:43179 backend=nccl
+INFO 11-28 16:35:31 [parallel_state.py:1411] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0
+INFO 11-28 16:35:31 [gpu_model_runner.py:3562] Starting to load model Qwen/Qwen3-4B-Instruct-2507...
+INFO 11-28 16:35:47 [cuda.py:351] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+Loading safetensors checkpoint shards:   0% Completed | 0/3 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  67% Completed | 2/3 [00:00<00:00,  3.59it/s]
+Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:01<00:00,  2.28it/s]
+Loading safetensors checkpoint shards: 100% Completed | 3/3 [00:01<00:00,  2.46it/s]
+
+INFO 11-28 16:35:49 [default_loader.py:308] Loading weights took 1.35 seconds
+INFO 11-28 16:35:49 [gpu_model_runner.py:3659] Model loading took 7.6065 GiB memory and 17.195562 seconds
+INFO 11-28 16:35:55 [backends.py:643] Using cache directory: /home/jovyan/.cache/vllm/torch_compile_cache/a1cd4d5f89/rank_0_0/backbone for vLLM's torch.compile
+INFO 11-28 16:35:55 [backends.py:703] Dynamo bytecode transform time: 5.15 s
+INFO 11-28 16:36:04 [backends.py:261] Cache the graph of compile range (1, 16384) for later use
+INFO 11-28 16:36:09 [backends.py:278] Compiling a graph for compile range (1, 16384) takes 10.43 s
+INFO 11-28 16:36:09 [monitor.py:34] torch.compile takes 15.58 s in total
+INFO 11-28 16:36:11 [gpu_worker.py:375] Available KV cache memory: 105.46 GiB
+INFO 11-28 16:36:11 [kv_cache_utils.py:1291] GPU KV cache size: 767,936 tokens
+INFO 11-28 16:36:11 [kv_cache_utils.py:1296] Maximum concurrency for 8,192 tokens per request: 93.74x
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:01, 26.14it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:01, 28.04it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 27.53it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:01, 27.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 27.10it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:00<00:01, 25.32it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:00<00:01, 25.70it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:00<00:01, 24.86it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:00, 25.03it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:00, 24.72it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 24.30it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:01<00:00, 23.83it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 23.78it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:01<00:00, 24.46it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 25.09it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:01<00:00, 25.39it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 26.04it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:02<00:00, 25.44it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   8%|▊         | 4/51 [00:00<00:01, 34.20it/s]Capturing CUDA graphs (decode, FULL):  16%|█▌        | 8/51 [00:00<00:01, 36.42it/s]Capturing CUDA graphs (decode, FULL):  24%|██▎       | 12/51 [00:00<00:01, 37.08it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 16/51 [00:00<00:00, 37.82it/s]Capturing CUDA graphs (decode, FULL):  39%|███▉      | 20/51 [00:00<00:00, 37.91it/s]Capturing CUDA graphs (decode, FULL):  47%|████▋     | 24/51 [00:00<00:00, 37.91it/s]Capturing CUDA graphs (decode, FULL):  55%|█████▍    | 28/51 [00:00<00:00, 37.56it/s]Capturing CUDA graphs (decode, FULL):  63%|██████▎   | 32/51 [00:00<00:00, 37.55it/s]Capturing CUDA graphs (decode, FULL):  71%|███████   | 36/51 [00:00<00:00, 37.39it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 40/51 [00:01<00:00, 37.41it/s]Capturing CUDA graphs (decode, FULL):  86%|████████▋ | 44/51 [00:01<00:00, 36.91it/s]Capturing CUDA graphs (decode, FULL):  94%|█████████▍| 48/51 [00:01<00:00, 37.09it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:01<00:00, 37.28it/s]
+INFO 11-28 16:36:16 [gpu_model_runner.py:4587] Graph capturing finished in 4 secs, took 0.70 GiB
+INFO 11-28 16:36:16 [core.py:259] init engine (profile, create kv cache, warmup model) took 26.13 seconds
+INFO 11-28 16:36:16 [llm.py:360] Supported tasks: ('generate',)
+INFO 11-28 16:36:18 [chat_utils.py:590] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+{
+ "status": "ok",
+ "config_hash": "0a58623c819eab06d727b482088cca6fae6b91f69343a7c6393661d3585ec47e",
+ "run_id": "Qwen3-4B-Instruct-2507__icl_retrieved__n200__seed101__pool1__strat",
+ "split": "validation-dryrun",
+ "ledger_run_id": "fac504788c0f4377bba0340d2d6ad7af",
+ "n_eval": 1000,
+ "n_unparseable": 3,
+ "accuracy": 0.788,
+ "predictions": "0a58623c819eab06__Qwen3-4B-Instruct-2507__icl_retrieved__n200__seed101__pool1__strat.jsonl",
+ "adapter_sha256": null,
+ "git_commit": "4c41570e01b470af3fb056b6d8cf5068bac1476b",
+ "timestamp_utc": "2026-11-28T16:36:22Z"
+}
+[rank0]:[W1128 16:36:22.909033659 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+=== dry_lora 16:36:23
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.50it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.16it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{
+ "status": "ok",
+ "config_hash": "fb7283d624c4b48d202b62b753c14c38fafd4d45ad3c1b5dfc8532828445b495",
+ "run_id": "Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat",
+ "split": "validation-dryrun",
+ "ledger_run_id": "76217b723f774d07a76498f1ee3e1faf",
+ "n_eval": 1000,
+ "n_unparseable": 4,
+ "accuracy": 0.78,
+ "predictions": "fb7283d624c4b48d__Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat.jsonl",
+ "adapter_sha256": {
+  "adapter_config.json": "31892fc117c810bd6c1232af8cf9879efc85a906bef27c8be89d5aeb19063bdf",
+  "adapter_model.safetensors": "217154c6fb9b0be099bbdbacae6583002ceb168d1003a9ece16d95414c9b94cf"
+ },
+ "git_commit": "57dcaee841849e0c16caec34501a68920d2037a7",
+ "timestamp_utc": "2026-11-28T16:36:59Z"
+}
+CHECKS_DONE 16:37:01
