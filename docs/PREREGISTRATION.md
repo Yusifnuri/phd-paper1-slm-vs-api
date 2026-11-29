@@ -364,7 +364,9 @@ Stage 1 loss diagnostics (Phi first-step loss 18.88, OLMo DoRA NaN; I-14) not ru
 
 **G4 waiver (`PC-30`).** Stage 2 rerun missed G4 by 0.6 points (7.4 vs 8). The pilot is not declared passed. The stage is not repeated: both runs selected the identical configuration and the miss lies inside the observed run-to-run movement (L-33, I-30). **Gate rows (`PC-31`).** No non-selection validation rows exist at N >= 1,000; gates stay on selection rows as a stated limitation (L-34). For the tuning-bar sensitivity, selection is redone on the first 500 validation rows and judged on the last 500.
 
-**Needs a GPU:** the dry run of `run_final` on real data and models; three repeat runs of one configuration (BANKING77 N=200 and N=1,000) before deciding between disclosure and deterministic flags; a BillSum validation generation pilot (ROUGE-L replicate spread and timing, first run of the ROUGE-L tuning step, of generation and of the ICL runner); the go/no-go class for BillSum N=3,000 (`PC-36`).
+**Generation engine of the fine-tuned BillSum arm (L-44, open).** A vLLM path exists in code (`--gen-engine vllm`, the engine the ICL arm uses) and is not validated. It is adopted only if `scripts/compare_gen_engines.py` on the server shows that it runs and agrees closely with Hugging Face generation; the choice is then frozen in the arm and used for tuning, finals and held-out rows alike. Without that check the Hugging Face engine stays.
+
+**Needs a GPU:** the engine comparison; the dry run of `run_final` on real data and models; three repeat runs of one configuration (BANKING77 N=200 and N=1,000) before deciding between disclosure and deterministic flags; a BillSum validation generation pilot (ROUGE-L replicate spread and timing, first run of the ROUGE-L tuning step, of generation and of the ICL runner); the go/no-go class for BillSum N=3,000 (`PC-36`).
 
 **Needs the API arm (last):** API test path and dry run, k grid and request count (`PC-33`), live test, tag-B addendum.
 

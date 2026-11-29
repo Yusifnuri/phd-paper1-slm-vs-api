@@ -257,14 +257,21 @@ def check_adapter(adapter_dir: Path, config: Mapping[str, Any], pool: Pool) -> D
 
 def finetuned_predictor(config: Mapping[str, Any], pool: Pool, *, adapter_dir: Path,
                         eval_batch: int = 64, gen_batch: int = 8) -> Predictor:
-    import torch
-    from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoTokenizer
 
     from src.train import evaluate, summarise
     from src.train.config import TrainConfig
 
     cfg = TrainConfig(model=config["model"], technique=config["technique"], n=config["n"], task=config["task"])
+    tok = AutoTokenizer.from_pretrained(config["model"])
+    pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    if config["task"] == "billsum" and config["arm"].get("gen_engine") == "vllm":
+        return vllm_summary_predictor(config, pool, tok, pad_id, adapter_dir=adapter_dir)
+
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM
+
     if config["technique"] == "qlora":
         from src.train import train
         from src.train.registry import resolve
@@ -272,8 +279,6 @@ def finetuned_predictor(config: Mapping[str, Any], pool: Pool, *, adapter_dir: P
     else:
         base = AutoModelForCausalLM.from_pretrained(config["model"], dtype=torch.bfloat16, device_map={"": 0})
     model = PeftModel.from_pretrained(base, str(adapter_dir))
-    tok = AutoTokenizer.from_pretrained(config["model"])
-    pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
 
     def predict(items: Sequence[Item]) -> List[Dict[str, Any]]:
         triples = [(i.index, i.text, i.gold) for i in items]
@@ -287,6 +292,27 @@ def finetuned_predictor(config: Mapping[str, Any], pool: Pool, *, adapter_dir: P
         stops = evaluate.stop_token_ids(tok, tok(comp, add_special_tokens=False)["input_ids"])
         return evaluate.evaluate(model, tok, stop_ids=stops, batch_size=eval_batch,
                                  max_new_tokens=cfg.max_new_tokens, **common)["records"]
+
+    return predict
+
+
+def vllm_summary_predictor(config: Mapping[str, Any], pool: Pool, tok, pad_id: int, *, adapter_dir: Path,
+                           engine=None) -> Predictor:
+    """BillSum fine-tuned arm tuned with the vLLM engine (L-44): same engine for the held-out rows.
+    The engine is loaded here, before any held-out row is read."""
+    from src.icl.adapter_generate import AdapterEngine
+    from src.train import summarise
+
+    engine = (engine or AdapterEngine(config["model"], {"final": str(adapter_dir)})).load()
+
+    def predict(items: Sequence[Item]) -> List[Dict[str, Any]]:
+        stops = summarise.summary_stop_ids(tok, pool.labels)
+        return summarise.evaluate_summaries(
+            None, tok, run_id=_rid(config), system=config["model"], technique=config["technique"], n=config["n"],
+            seed=config["train_seed"], items=[(i.index, i.text, i.gold) for i in items], stop_ids=stops,
+            pad_id=pad_id, batch_size=1, max_new_tokens=billsum.MAX_NEW_TOKENS,
+            generate_fn=lambda queries: engine.generate(
+                "final", [billsum.prompt_ids(tok, q) for q in queries], stops, billsum.MAX_NEW_TOKENS))["records"]
 
     return predict
 

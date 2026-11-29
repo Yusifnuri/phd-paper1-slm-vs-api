@@ -309,3 +309,68 @@ def test_billsum_tuning_stops_on_loss_and_selects_on_rouge_l(monkeypatch, tmp_pa
     assert sel["metric"] == "rouge_l" and sel["lr"] == 8e-4 and sel["val_rouge_l"] == pytest.approx(0.08)
     assert len(generated) == 5 and sel["stop_at_first_checkpoint"] is True and sel["gen_size"] == 200
     assert sel["stop_step"] == 20  # the early checkpoint at 10% of the 200-step schedule
+
+
+def _fake_vllm(calls):
+    def run(model_id, adapters, tok, queries, stop_ids):
+        calls.append(dict(adapters))
+        out = {}
+        for k, (name, d) in enumerate(sorted(adapters.items())):
+            out[name] = {"seconds": 2.0, "outputs": [
+                {"text": "gold summary " + q.split()[1], "input_tokens": 3, "output_tokens": 3, "stopped": True}
+                if k == 2 else {"text": "nothing", "input_tokens": 3, "output_tokens": 1, "stopped": True}
+                for q in queries]}
+        return {"load_seconds": 7.0, "adapters": out}
+    return run
+
+
+def test_billsum_tuning_with_vllm_generates_all_adapters_in_one_call(monkeypatch, tmp_path):
+    prep = _patch_run(monkeypatch, tmp_path, "billsum")
+    monkeypatch.setattr(train, "_prepare", lambda cfg: prep)
+    monkeypatch.setattr(train, "_snapshot_adapter", lambda m: {})
+    monkeypatch.setattr(train, "_restore_adapter", lambda m, s: None)
+
+    def loop(model, examples, cfg, pad_id, cks, on_checkpoint):
+        for step in cks:
+            if on_checkpoint(step):
+                break
+        return {"train_seconds": 1.0}
+
+    monkeypatch.setattr(train, "train_loop", loop)
+    calls = []
+    monkeypatch.setattr(train, "_vllm_generate", _fake_vllm(calls))
+    rec = train.tune(TrainConfig(model="qwen3-4b", task="billsum", n=200, replicate=0, tune=True, gen_engine="vllm",
+                                 checkpoint_dir=str(tmp_path / "ck"),
+                                 frozen_arms=str(tmp_path / "fa.json"), results=str(tmp_path / "r.jsonl")))
+    assert len(calls) == 1 and len(calls[0]) == 5
+    sel = rec["selection"]
+    assert sel["lr"] == 2e-4 and sel["val_rouge_l"] == pytest.approx(1.0) and sel["gen_engine"] == "vllm"
+    assert rec["tuning_gpu_seconds"] >= 7.0 + 5 * 2.0
+    assert len((tmp_path / "r.jsonl.trials").read_text().splitlines()) == 5
+    cfg, _ = train.apply_frozen_arm(TrainConfig(model="qwen3-4b", task="billsum", n=200, replicate=1,
+                                                frozen_arms=str(tmp_path / "fa.json")), prep[0].hf_id)
+    assert cfg.gen_engine == "vllm"
+
+
+def test_billsum_final_with_vllm_engine(monkeypatch, tmp_path):
+    prep = _patch_run(monkeypatch, tmp_path, "billsum")
+    calls = []
+
+    def run(model_id, adapters, tok, queries, stop_ids):
+        calls.append(adapters)
+        return {"load_seconds": 7.0, "adapters": {"final": {"seconds": 3.0, "outputs": [
+            {"text": "gold summary " + q.split()[1], "input_tokens": 3, "output_tokens": 3, "stopped": True}
+            for q in queries]}}}
+
+    monkeypatch.setattr(train, "_vllm_generate", run)
+    monkeypatch.setattr(ev, "generate_predictions", lambda *a, **k: pytest.fail("HF generation must not run"))
+    rec = train.run(_cfg(tmp_path, task="billsum", gen_eval=True, gen_limit=4, gen_engine="vllm"), prep=prep)
+    assert rec["gen_engine"] == "vllm" and rec["summary_eval"]["rouge_l"] == pytest.approx(1.0)
+    assert rec["summary_eval"]["eval_seconds"] == pytest.approx(10.0) and len(calls) == 1
+
+
+def test_vllm_engine_is_refused_for_banking77_and_dora():
+    with pytest.raises(ValueError):
+        TrainConfig(model="m", gen_engine="vllm")
+    with pytest.raises(ValueError):
+        TrainConfig(model="m", task="billsum", technique="dora", gen_engine="vllm")

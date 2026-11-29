@@ -83,6 +83,7 @@ class TrainConfig:
     gen_eval: bool = False            # BillSum only: generate summaries on validation and score ROUGE-L (GPU time)
     gen_limit: Optional[int] = None   # smoke mode: generate for the first k validation bills only
     gen_batch: int = 8                # generation batch for BillSum (long prompts; eval_batch is for BANKING77)
+    gen_engine: str = "hf"            # BillSum summaries: "hf" or "vllm" (L-44); finals take the frozen arm's
     hub_repo: Optional[str] = None
     results: str = "runs/pilot.jsonl"
     predictions_dir: str = "runs/predictions"
@@ -101,6 +102,10 @@ class TrainConfig:
             raise ValueError("gen_limit must be >= 1")
         if self.gen_batch < 1:
             raise ValueError("gen_batch must be >= 1")
+        if self.gen_engine not in ("hf", "vllm"):
+            raise ValueError("gen_engine must be 'hf' or 'vllm'")
+        if self.gen_engine == "vllm" and (self.task != "billsum" or self.technique == "dora"):
+            raise ValueError("--gen-engine vllm is for BillSum summaries with non-DoRA adapters")
         if self.replicate is not None:
             from .tuning import replicate_seeds
             pool_seed, seed = replicate_seeds(self.replicate)
@@ -205,7 +210,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--gen-eval", action="store_true",
                    help="billsum only: generate validation summaries (greedy, 1,024 tokens) and score ROUGE-L; costs GPU time")
     p.add_argument("--gen-limit", type=int, default=None, help="smoke mode: summarise the first k validation bills only")
-    p.add_argument("--gen-batch", type=int, default=8, help="billsum generation batch size")
+    p.add_argument("--gen-batch", type=int, default=8, help="billsum generation batch size (hf engine)")
+    p.add_argument("--gen-engine", choices=("hf", "vllm"), default="hf",
+                   help="billsum summaries: set at --tune time; final runs use the engine frozen in the arm")
     p.add_argument("--hub-repo", default=None, help="private Hub repo 'user/name' for adapters")
     p.add_argument("--results", default="runs/pilot.jsonl")
     p.add_argument("--predictions-dir", default="runs/predictions")
@@ -222,7 +229,7 @@ def config_from_args(argv: Optional[List[str]] = None) -> TrainConfig:
         task=a.task, grad_checkpointing=a.grad_checkpointing, val_cap=a.val_cap,
         effective_batch=a.effective_batch, micro_batch=a.micro_batch, max_length=a.max_length,
         max_steps=a.max_steps, eval_limit=a.eval_limit, eval_batch=a.eval_batch,
-        gen_eval=a.gen_eval, gen_limit=a.gen_limit, gen_batch=a.gen_batch,
+        gen_eval=a.gen_eval, gen_limit=a.gen_limit, gen_batch=a.gen_batch, gen_engine=a.gen_engine,
         hub_repo=a.hub_repo, results=a.results, predictions_dir=a.predictions_dir,
         checkpoint_dir=a.checkpoint_dir,
     )

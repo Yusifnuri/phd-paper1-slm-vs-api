@@ -247,6 +247,15 @@ def _restore_adapter(model, state: Dict[str, Any]) -> None:
     set_peft_model_state_dict(model, state)
 
 
+def _vllm_generate(model_id: str, adapters: Dict[str, str], tok, queries: Sequence[str],
+                   stop_ids: Sequence[int]) -> Dict[str, Any]:
+    """Summaries for every adapter in one vLLM subprocess (the caller has released its model)."""
+    from src.icl.adapter_generate import generate_in_subprocess
+
+    return generate_in_subprocess(model_id, adapters, [billsum.prompt_ids(tok, q) for q in queries],
+                                  stop_ids, billsum.MAX_NEW_TOKENS)
+
+
 def _release_gpu() -> None:
     """Call after the caller has deleted its last reference to the model."""
     import torch
@@ -278,7 +287,7 @@ def apply_frozen_arm(cfg: TrainConfig, hf_id: str):
         raise ValueError(f"frozen arm {key} was tuned with batch {arm['effective_batch']} / s_min "
                          f"{arm['s_min']}, this run has {cfg.batch} / {cfg.s_min}")
     new = dataclasses.replace(cfg, lr=arm["lr"], schedule_total=arm["schedule_steps"],
-                              stop_step=arm["stop_step"])
+                              stop_step=arm["stop_step"], gen_engine=arm.get("gen_engine") or "hf")
     return new, {"arm_key": key, "frozen_arms_sha256": tuning.file_hash(cfg.frozen_arms), "arm": arm}
 
 
@@ -314,7 +323,8 @@ def run(cfg: TrainConfig, prep=None, selection: Optional[Dict[str, Any]] = None)
         "run_id": rid, "model": spec.hf_id, "task": cfg.task, "technique": cfg.technique, "n": cfg.n,
         "replicate": cfg.replicate, "pool_hash": data.indices_hash(pool),
         "arm_key": arm_info["arm_key"] if arm_info else None, "arm": arm_info["arm"] if arm_info else None,
-        "stop_step": cfg.stop_step, "git_commit": env.git_commit(),
+        "stop_step": cfg.stop_step, "gen_engine": cfg.gen_engine if is_sum else None,
+        "git_commit": env.git_commit(),
     }, sort_keys=True), encoding="utf-8")
 
     ev = None
@@ -328,12 +338,21 @@ def run(cfg: TrainConfig, prep=None, selection: Optional[Dict[str, Any]] = None)
     sev = None
     if is_sum and cfg.gen_eval:
         gen_val = val[: cfg.gen_limit] if cfg.gen_limit else val
+        generate_fn = None
+        if cfg.gen_engine == "vllm":
+            stops = summarise.summary_stop_ids(tok, labels_all)
+            model = None
+            _release_gpu()
+            res = _vllm_generate(spec.hf_id, {"final": str(ckpt)}, tok, [texts[i] for i in gen_val], stops)
+            generate_fn = lambda _queries: res["adapters"]["final"]["outputs"]
         sev = summarise.evaluate_summaries(
             model, tok, run_id=rid, system=spec.hf_id, technique=cfg.technique, n=cfg.n, seed=cfg.seed,
             items=[(i, texts[i], labels_all[i]) for i in gen_val],
             stop_ids=summarise.summary_stop_ids(tok, labels_all), pad_id=pad_id,
-            batch_size=cfg.gen_batch, max_new_tokens=billsum.MAX_NEW_TOKENS,
+            batch_size=cfg.gen_batch, max_new_tokens=billsum.MAX_NEW_TOKENS, generate_fn=generate_fn,
         )
+        if generate_fn is not None:  # evaluate_summaries only scored; report the engine's own time
+            sev["eval_seconds"] = res["load_seconds"] + res["adapters"]["final"]["seconds"]
         ev = sev  # same prediction-file and hub path as BANKING77 below
     pred_path = Path(cfg.predictions_dir) / f"{rid}.jsonl"
     if ev is not None:
@@ -377,7 +396,8 @@ def run(cfg: TrainConfig, prep=None, selection: Optional[Dict[str, Any]] = None)
         "eval_seconds": ev["eval_seconds"] if ev else None, "eval_split": "validation",
         "generation_eval": ev is not None,
         **({"summary_eval": {k: v for k, v in sev.items() if k != "records"}, "gen_batch": cfg.gen_batch,
-            "gen_limit": cfg.gen_limit, "max_new_tokens": billsum.MAX_NEW_TOKENS} if sev else {}),
+            "gen_limit": cfg.gen_limit, "gen_engine": cfg.gen_engine,
+            "max_new_tokens": billsum.MAX_NEW_TOKENS} if sev else {}),
         "prompt": ("billsum task_spec" if is_sum else "task_spec (system with 77 labels + 'Input: q\\nLabel:')"),
         **summ,
         **env.gpu_info(), "libs": env.lib_versions(), "git_commit": env.git_commit(),
@@ -438,6 +458,8 @@ def tune(cfg: TrainConfig) -> Dict[str, Any]:
     print(f"[tune] {rid} metric={metric} grid={list(grid)} schedule={sched} checkpoints={cks} val={len(val)}", flush=True)
 
     trials: List[Dict[str, Any]] = []
+    use_vllm = is_sum and cfg.gen_engine == "vllm"
+    saved: Dict[str, Any] = {}  # vllm: adapter name -> (trial position, directory, best checkpoint)
     for lr in grid:
         c = dataclasses.replace(cfg, lr=lr, schedule_total=sched, stop_step=None)
         model, load_s, _ = _build_model(spec, c)
@@ -466,7 +488,13 @@ def tune(cfg: TrainConfig) -> Dict[str, Any]:
         except FloatingPointError as e:  # a diverged trial is kept in the log and never wins
             stats, status = {"error": safe_error(e)}, "nonfinite"
         gen_seconds = 0.0
-        if is_sum and status == "ok" and best:
+        if use_vllm and status == "ok" and best:  # generated after all trials, in one engine
+            _restore_adapter(model, best["state"])
+            name = f"trial{len(trials)}"
+            adapter_dir = Path(cfg.checkpoint_dir) / rid / name
+            model.save_pretrained(adapter_dir)
+            saved[name] = (len(trials), str(adapter_dir), best["ck"])
+        elif is_sum and status == "ok" and best:
             _restore_adapter(model, best["state"])
             sev = summarise.evaluate_summaries(
                 model, tok, run_id=rid, system=spec.hf_id, technique=c.technique, n=c.n, seed=c.seed,
@@ -481,20 +509,42 @@ def tune(cfg: TrainConfig) -> Dict[str, Any]:
             **{k: stats.get(k) for k in ("train_seconds", "checkpoint_seconds", "steps", "early_stopped",
                                          "first_train_loss", "final_train_loss", "peak_mem_bytes", "error")},
         })
+        # one line per finished trial, so an interrupted tuning step keeps its numbers (not read back)
+        _append(f"{cfg.results}.trials", {"run_id": rid, "trial": trials[-1], "git_commit": env.git_commit(),
+                                          "timestamp_utc": env.utc_now()})
         del model, on_checkpoint  # drop every reference before the next trial loads a model
         _release_gpu()
+
+    engine_load_seconds = 0.0
+    if saved:
+        res = _vllm_generate(spec.hf_id, {n: v[1] for n, v in saved.items()}, tok,
+                             [texts[i] for i in gen_val], sum_stop_ids)
+        engine_load_seconds = res["load_seconds"]
+        for name, (pos, adapter_dir, ck) in saved.items():
+            out = res["adapters"][name]
+            sev = summarise.evaluate_summaries(
+                None, tok, run_id=rid, system=spec.hf_id, technique=cfg.technique, n=cfg.n, seed=cfg.seed,
+                items=[(i, texts[i], labels_all[i]) for i in gen_val], stop_ids=sum_stop_ids, pad_id=pad_id,
+                batch_size=cfg.gen_batch, max_new_tokens=billsum.MAX_NEW_TOKENS,
+                generate_fn=lambda _queries, o=out: o["outputs"])
+            ck.update(rouge_l=sev["rouge_l"], n_unparseable=sev["n_unparseable"])
+            trials[pos]["generation_seconds"] = out["seconds"]
+            print(f"[tune] lr={trials[pos]['lr']:g} step={ck['step']} rougeL={sev['rouge_l']:.4f}", flush=True)
+            shutil.rmtree(adapter_dir, ignore_errors=True)
 
     sel = tuning.select(trials, grid, metric, cfg.steps_per_epoch())
     entry = {
         **sel, "lr_grid": list(grid), "effective_batch": cfg.batch, "s_min": cfg.s_min,
         "tuning_replicate": tuning.TUNING_REPLICATE, "pool_seed": cfg.pool_seed, "train_seed": cfg.seed,
         "pool_hash": data.indices_hash(pool), "val_size": len(val), "val_hash": data.indices_hash(val),
-        "task": cfg.task, "gen_size": len(gen_val) if is_sum else None, "dropped_over_cap": dropped, "max_length": cfg.max_length,
+        "task": cfg.task, "gen_size": len(gen_val) if is_sum else None,
+        **({"gen_engine": cfg.gen_engine} if is_sum else {}), "dropped_over_cap": dropped, "max_length": cfg.max_length,
         "git_commit": env.git_commit(), "timestamp_utc": env.utc_now(),
     }
     sha = tuning.freeze_arm(cfg.frozen_arms, key, entry)
     gpu_seconds = sum((t.get("train_seconds") or 0) + (t.get("checkpoint_seconds") or 0)
-                      + (t.get("load_seconds") or 0) + (t.get("generation_seconds") or 0) for t in trials)
+                      + (t.get("load_seconds") or 0) + (t.get("generation_seconds") or 0)
+                      for t in trials) + engine_load_seconds
     record = {
         "status": "tuned", "run_id": rid, "model": spec.hf_id, "model_key": spec.key,
         "technique": cfg.technique, "n": cfg.n, "seed": cfg.seed, "pool_seed": cfg.pool_seed,

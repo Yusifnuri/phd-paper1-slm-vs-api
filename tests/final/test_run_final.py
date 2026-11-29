@@ -129,3 +129,38 @@ def test_adapter_manifest_must_match(tmp_path):
     (d / "run_manifest.json").write_text(json.dumps(good))
     (d / "adapter_model.safetensors").write_bytes(b"x")
     assert list(rf.check_adapter(d, config, pool)) == ["adapter_model.safetensors"]
+
+
+def test_vllm_summary_predictor_loads_before_predicting(tmp_path):
+    pytest.importorskip("rouge_score")
+
+    class Tok:
+        eos_token_id = 0
+        all_special_ids = [0]
+
+        def apply_chat_template(self, msgs, tokenize=False, add_generation_prompt=False):
+            text = " ".join(m["content"] for m in msgs[:2])
+            return text + " <gen>" if add_generation_prompt else text + " <gen> " + msgs[-1]["content"]
+
+        def __call__(self, text, add_special_tokens=False):
+            return {"input_ids": list(range(len(text.split())))}
+
+    class Engine:
+        loaded = False
+
+        def load(self):
+            self.loaded = True
+            return self
+
+        def generate(self, name, prompt_ids, stop_ids, max_new_tokens):
+            assert name == "final" and max_new_tokens == 1024
+            return [{"text": "water", "input_tokens": len(p), "output_tokens": 1, "stopped": True} for p in prompt_ids]
+
+    key = "billsum|fake/model|lora|n200|random"
+    config = rf.make_config(key, {"gen_engine": "vllm", "stop_step": 1}, 1)
+    pool = rf.load_pool(config, toy_billsum_loader)
+    engine = Engine()
+    predict = rf.vllm_summary_predictor(config, pool, Tok(), 0, adapter_dir=tmp_path, engine=engine)
+    assert engine.loaded
+    recs = predict([rf.Item(3, "billsum-heldout-3", "bill about water act", "water")])
+    assert recs[0]["parsed"] == "water" and recs[0]["extra"]["rouge_l"] == pytest.approx(1.0)
