@@ -1,0 +1,19 @@
+{
+ "n": 50,
+ "identical_share": 0.42,
+ "rouge_l_hf": 0.4160843407675449,
+ "rouge_l_vllm": 0.4336300739024398,
+ "rouge_l_diff_mean": 0.01754573313489485,
+ "rouge_l_between_engines": 0.8406302193391064,
+ "median_output_tokens_hf": 211.0,
+ "median_output_tokens_vllm": 206.0,
+ "hit_cap_hf": 0,
+ "hit_cap_vllm": 2,
+ "hf_seconds": 220.34191589895636,
+ "vllm_seconds_incl_load": 102.3251605280675,
+ "speedup_incl_load": 2.153350307606087,
+ "adapter_dir": "/home/jovyan/vault/Defaukt/paper1/code-792322d5803437e3b00871301ec36ceaf6fbc77d/runs/billsum_pilot/checkpoints/billsum__Qwen3-4B-Instruct-2507__lora__n200__seed102__pool2",
+ "vllm_load_seconds": 87.95719642285258,
+ "vllm_generate_seconds": 13.355071335099638,
+ "eval_split": "validation"
+}
