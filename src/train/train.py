@@ -460,7 +460,9 @@ def tune(cfg: TrainConfig) -> Dict[str, Any]:
     trials: List[Dict[str, Any]] = []
     use_vllm = is_sum and cfg.gen_engine == "vllm"
     saved: Dict[str, Any] = {}  # vllm: adapter name -> (trial position, directory, best checkpoint)
-    for lr in grid:
+    pending, extended = list(grid), None
+    while pending:
+        lr = pending.pop(0)
         c = dataclasses.replace(cfg, lr=lr, schedule_total=sched, stop_step=None)
         model, load_s, _ = _build_model(spec, c)
         stopper, log = tuning.EarlyStopper(stop_metric), []
@@ -514,6 +516,15 @@ def tune(cfg: TrainConfig) -> Dict[str, Any]:
                                           "timestamp_utc": env.utc_now()})
         del model, on_checkpoint  # drop every reference before the next trial loads a model
         _release_gpu()
+        if not pending and extended is None and not is_sum:
+            # Edge rule (L-35, D-06): a winner on either edge of the grid gets ONE more value on that side,
+            # once. Classification only; the summarisation selection happens after generation (reported, not extended).
+            edge = tuning.select(trials, grid, metric, cfg.steps_per_epoch())["at_grid_edge"]
+            if edge in ("high", "low"):
+                extended = max(grid) * 2 if edge == "high" else min(grid) / 2
+                grid = tuple(sorted(set(grid) | {extended}))
+                pending.append(extended)
+                print(f"[tune] winner on the {edge} edge: one extra trial at lr={extended:g}", flush=True)
 
     engine_load_seconds = 0.0
     if saved:
@@ -534,7 +545,7 @@ def tune(cfg: TrainConfig) -> Dict[str, Any]:
 
     sel = tuning.select(trials, grid, metric, cfg.steps_per_epoch())
     entry = {
-        **sel, "lr_grid": list(grid), "effective_batch": cfg.batch, "s_min": cfg.s_min,
+        **sel, "lr_grid": list(grid), "edge_extension_lr": extended, "effective_batch": cfg.batch, "s_min": cfg.s_min,
         "tuning_replicate": tuning.TUNING_REPLICATE, "pool_seed": cfg.pool_seed, "train_seed": cfg.seed,
         "pool_hash": data.indices_hash(pool), "val_size": len(val), "val_hash": data.indices_hash(val),
         "task": cfg.task, "gen_size": len(gen_val) if is_sum else None,

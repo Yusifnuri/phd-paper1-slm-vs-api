@@ -374,3 +374,45 @@ def test_vllm_engine_is_refused_for_banking77_and_dora():
         TrainConfig(model="m", gen_engine="vllm")
     with pytest.raises(ValueError):
         TrainConfig(model="m", task="billsum", technique="dora", gen_engine="vllm")
+
+
+def _b77_tune(monkeypatch, tmp_path, best_lr):
+    from src.train import evaluate as ev_mod, task_spec
+
+    prep = _patch_run(monkeypatch, tmp_path, "banking77")
+    monkeypatch.setattr(train, "_prepare", lambda cfg: prep)
+    state = {}
+    monkeypatch.setattr(train, "_build_model", lambda spec, cfg: (state.update(lr=cfg.lr) or SaveModel([1]), 0.1, 7))
+
+    def loop(model, examples, cfg, pad_id, cks, on_checkpoint):
+        for step in cks:
+            if on_checkpoint(step):
+                break
+        return {"train_seconds": 1.0}
+
+    monkeypatch.setattr(train, "train_loop", loop)
+    monkeypatch.setattr(train, "val_loss", lambda *a, **k: 0.5)
+    # accuracy peaks at best_lr: the farther the lr (in factors of 2), the lower
+    import math
+    monkeypatch.setattr(train, "evaluate", lambda *a, **k: {
+        "records": [], "accuracy": 0.9 - 0.05 * abs(math.log2(state["lr"] / best_lr)), "n_unparseable": 0, "eval_seconds": 0.1})
+    monkeypatch.setattr(train, "_stop_ids", lambda tok, labels: [0])
+    return train.tune(TrainConfig(model="qwen3-4b", n=200, replicate=0, tune=True, sampling="random",
+                                  frozen_arms=str(tmp_path / "fa.json"), results=str(tmp_path / "r.jsonl")))
+
+
+def test_edge_winner_gets_exactly_one_extra_trial(monkeypatch, tmp_path):
+    rec = _b77_tune(monkeypatch, tmp_path, best_lr=1.6e-3)   # beyond the 8e-4 top: the extension wins
+    sel = rec["selection"]
+    assert len(rec["trials"]) == 6 and sel["edge_extension_lr"] == pytest.approx(1.6e-3)
+    assert sel["lr"] == pytest.approx(1.6e-3) and sel["at_grid_edge"] == "high"  # still on the new edge, not extended again
+
+
+def test_interior_winner_gets_no_extension(monkeypatch, tmp_path):
+    rec = _b77_tune(monkeypatch, tmp_path, best_lr=2e-4)
+    assert len(rec["trials"]) == 5 and rec["selection"]["edge_extension_lr"] is None
+
+
+def test_low_edge_winner_extends_downwards(monkeypatch, tmp_path):
+    rec = _b77_tune(monkeypatch, tmp_path, best_lr=2.5e-5)
+    assert len(rec["trials"]) == 6 and rec["selection"]["edge_extension_lr"] == pytest.approx(2.5e-5)

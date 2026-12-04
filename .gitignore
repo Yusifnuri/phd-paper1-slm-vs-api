@@ -21,3 +21,4 @@ wandb/
 anaconda_projects/
 runs/
 frozen_arms.json.lock
+.venv-api/
