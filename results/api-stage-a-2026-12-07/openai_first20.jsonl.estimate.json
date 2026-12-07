@@ -1,0 +1,21 @@
+{
+  "provider": "openai",
+  "model_id": "gpt-6-luna",
+  "task": "banking77",
+  "technique": "icl_retrieved",
+  "n_budget": 200,
+  "k": 8,
+  "n_items": 20,
+  "input_tokens": 14392,
+  "output_tokens_ceiling": 640,
+  "output_tokens_expected": 100,
+  "usd_standard_ceiling": 0.0017592,
+  "usd_batch_ceiling": 0.0008796,
+  "usd_standard_expected": 0.0014892,
+  "usd_batch_expected": 0.0007446,
+  "mode": "sync",
+  "budget_usd": 0.05,
+  "gate_usd": 0.0017592,
+  "created": "2026-12-07T11:48:21+00:00",
+  "run_id": "api__gpt-6-luna__banking77__icl_retrieved__n200__k8__s-__sync"
+}

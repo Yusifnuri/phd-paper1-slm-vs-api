@@ -1,0 +1,21 @@
+{
+  "provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "task": "banking77",
+  "technique": "icl_retrieved",
+  "n_budget": 200,
+  "k": 8,
+  "n_items": 200,
+  "input_tokens": 183226,
+  "output_tokens_ceiling": 6400,
+  "output_tokens_expected": 1400,
+  "usd_standard_ceiling": 0.021522600000000003,
+  "usd_batch_ceiling": 0.010761300000000001,
+  "usd_standard_expected": 0.0190226,
+  "usd_batch_expected": 0.0095113,
+  "mode": "sync",
+  "budget_usd": 0.1,
+  "gate_usd": 0.021522600000000003,
+  "created": "2026-12-07T11:51:37+00:00",
+  "run_id": "api__claude-haiku-5-5__banking77__icl_retrieved__n200__k8__s-__sync"
+}
