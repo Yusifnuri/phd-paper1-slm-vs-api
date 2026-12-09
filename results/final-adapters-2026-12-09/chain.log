@@ -1,0 +1,170 @@
+cat: /home/jovyan/paper1/GIT_COMMIT: No such file or directory
+/home/jovyan/vault/Defaukt/paper1/env.sh: line 7: cd: /home/jovyan/paper1: No such file or directory
+7898cac3ee5efe0d5cfd2a3c54e561daf5d95013436ccb673dd3738f7a4771ec  runs/final_adapters/frozen_arms.json
+=== n200_r1 19:11:58
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:33<01:07, 33.79s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [01:07<00:33, 33.94s/it]Loading checkpoint shards: 100%|██████████| 3/3 [01:08<00:00, 18.83s/it]Loading checkpoint shards: 100%|██████████| 3/3 [01:08<00:00, 22.90s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1__strat: train 70.7s, peak 53.3 GB, acc 0.7920
+=== n200_r2 19:15:12
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed102__pool2__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed102__pool2__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed102__pool2__strat: train 71.2s, peak 53.2 GB, acc 0.7570
+=== n200_r3 19:17:18
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed103__pool3__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed103__pool3__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed103__pool3__strat: train 71.0s, peak 54.0 GB, acc 0.7410
+=== n200_r4 19:19:24
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed104__pool4__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.40it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed104__pool4__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed104__pool4__strat: train 70.5s, peak 51.7 GB, acc 0.7330
+=== n200_r5 19:21:29
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed105__pool5__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed105__pool5__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed105__pool5__strat: train 70.7s, peak 51.4 GB, acc 0.7750
+=== n200_r6 19:23:35
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed106__pool6__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed106__pool6__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed106__pool6__strat: train 71.5s, peak 54.2 GB, acc 0.7640
+=== n200_r7 19:25:42
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed107__pool7__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed107__pool7__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed107__pool7__strat: train 70.4s, peak 51.7 GB, acc 0.7710
+=== n200_r8 19:27:47
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed108__pool8__strat lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed108__pool8__strat (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed108__pool8__strat: train 71.1s, peak 53.8 GB, acc 0.7540
+=== n200r_r1 19:29:54
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1 lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed101__pool1: train 70.9s, peak 53.3 GB, acc 0.7550
+=== n200r_r2 19:32:00
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed102__pool2 lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.68it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed102__pool2 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed102__pool2: train 71.2s, peak 53.3 GB, acc 0.7570
+=== n200r_r3 19:34:06
+[run] Qwen3-4B-Instruct-2507__lora__n200__seed103__pool3 lr=0.0008 schedule=200 steps=160 batch=10 micro=10 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n200__seed103__pool3 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n200__seed103__pool3: train 71.2s, peak 54.0 GB, acc 0.7350
+=== n1000_r1 19:36:12
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.40it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed101__pool1: train 260.1s, peak 81.0 GB, acc 0.8640
+=== n1000_r2 19:41:28
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed102__pool2 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.64it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.43it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed102__pool2 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed102__pool2: train 259.1s, peak 80.2 GB, acc 0.8690
+=== n1000_r3 19:46:42
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed103__pool3 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed103__pool3 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed103__pool3: train 258.4s, peak 81.5 GB, acc 0.8460
+=== n1000_r4 19:51:57
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed104__pool4 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.68it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed104__pool4 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed104__pool4: train 257.4s, peak 77.9 GB, acc 0.8630
+=== n1000_r5 19:57:10
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed105__pool5 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed105__pool5 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed105__pool5: train 259.3s, peak 81.0 GB, acc 0.8470
+=== n1000_r6 20:02:25
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed106__pool6 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.68it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.43it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed106__pool6 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed106__pool6: train 259.7s, peak 81.7 GB, acc 0.8600
+=== n1000_r7 20:07:43
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed107__pool7 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.68it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.64it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.43it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed107__pool7 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed107__pool7: train 258.9s, peak 81.7 GB, acc 0.8600
+=== n1000_r8 20:12:57
+[run] Qwen3-4B-Instruct-2507__lora__n1000__seed108__pool8 lr=0.0004 schedule=630 steps=378 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.40it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n1000__seed108__pool8 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n1000__seed108__pool8: train 259.5s, peak 81.8 GB, acc 0.8610
+=== n3000_r1 20:18:13
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed101__pool1 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed101__pool1 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed101__pool1: train 517.9s, peak 81.0 GB, acc 0.9060
+=== n3000_r2 20:27:48
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed102__pool2 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.68it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed102__pool2 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed102__pool2: train 516.3s, peak 82.8 GB, acc 0.9150
+=== n3000_r3 20:37:23
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed103__pool3 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.61it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.40it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed103__pool3 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed103__pool3: train 517.5s, peak 83.5 GB, acc 0.9070
+=== n3000_r4 20:46:59
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed104__pool4 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.43it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed104__pool4 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed104__pool4: train 515.5s, peak 83.5 GB, acc 0.9120
+=== n3000_r5 20:56:32
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed105__pool5 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+7898cac3ee5efe0d5cfd2a3c54e561daf5d95013436ccb673dd3738f7a4771ec  runs/final_adapters/frozen_arms.json
+=== n3000_r5 21:57:39
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed105__pool5 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.68it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.64it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.43it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed105__pool5 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed105__pool5: train 517.7s, peak 83.5 GB, acc 0.9140
+=== n3000_r6 22:07:15
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed106__pool6 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.42it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed106__pool6 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed106__pool6: train 519.6s, peak 82.7 GB, acc 0.9110
+=== n3000_r7 22:16:53
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed107__pool7 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.66it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.41it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed107__pool7 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed107__pool7: train 518.3s, peak 83.5 GB, acc 0.9150
+=== n3000_r8 22:26:28
+[run] Qwen3-4B-Instruct-2507__lora__n3000__seed108__pool8 lr=0.0004 schedule=940 steps=752 batch=16 micro=16 frozen=yes
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:01,  1.67it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:01<00:00,  1.63it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:01<00:00,  2.43it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[hub] no --hub-repo: adapter stays at runs/final_adapters/adapters/Qwen3-4B-Instruct-2507__lora__n3000__seed108__pool8 (disk is ephemeral!)
+[done] Qwen3-4B-Instruct-2507__lora__n3000__seed108__pool8: train 518.5s, peak 83.5 GB, acc 0.8990
+FINAL_ADAPTERS_DONE 22:36:05
