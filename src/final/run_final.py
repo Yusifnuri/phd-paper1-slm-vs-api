@@ -45,6 +45,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 FINAL_DIR = "results/final"
 REPLICATES = {"banking77": 8, "billsum": 5}
 RANDOM_POOL_REPLICATES = 3  # BANKING77 N=200 random pools (L-04)
+DROPPED_CELLS = {("billsum", 3000)}  # L-45: no final runs, even if an arm for it was frozen
 ICL_TECHNIQUES = ("icl_retrieved", "icl_random")
 SPLIT_REAL, SPLIT_DRY = "heldout", "validation-dryrun"
 
@@ -80,6 +81,8 @@ def list_configs(arms: Mapping[str, Any], replicates: Optional[Mapping[str, int]
     out: List[Dict[str, Any]] = []
     for key in sorted(arms):
         p = parse_arm_key(key)
+        if (p["task"], p["n"]) in DROPPED_CELLS:
+            continue
         for r in range(1, reps[p["task"]] + 1):
             out.append(make_config(key, arms[key], r))
         if random_pool_n200 and p["task"] == "banking77" and p["n"] == 200 and p["sampling"] == "stratified":

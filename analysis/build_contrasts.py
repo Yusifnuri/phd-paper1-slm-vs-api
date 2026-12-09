@@ -1,9 +1,9 @@
-"""Build the paired difference matrices d[item, replicate] and the six-contrast Holm table.
+"""Build the paired difference matrices d[item, replicate] and the five-contrast Holm table.
 
 Input: per-item prediction JSONL files in the shared schema (src/eval/schema.py), one set for the
 fine-tuned arm and one for an in-context arm (SLM-ICL or API-ICL). Output: ContrastMatrix objects
 (d = FT - ICL, positive = FT better) and, via `analyze`, the confirmatory table of the plan (section 4):
-crossed-model estimate and CIs from analysis/inference.py, Holm over six contrasts, decision labels
+crossed-model estimate and CIs from analysis/inference.py, Holm over five contrasts (L-45), decision labels
 ('FT better' / 'ICL better' / 'inconclusive'; never 'equivalent').
 
 Record conventions (documented here; the workers who write the records must follow them):
@@ -43,6 +43,7 @@ from src.eval.schema import PredictionRecord, check_run_consistency, load_predic
 
 METRICS = ("accuracy", "rouge_l")
 NS = (200, 1000, 3000)
+DROPPED_CELLS = {("billsum", 3000)}  # L-45
 TASKS = ("banking77", "billsum")
 MARGIN = {"banking77": 0.03}     # BillSum has no equivalence outcome (plan section 4)
 NO_EQUALITY = {"billsum"}
@@ -200,12 +201,12 @@ def build_matrix(ft: Iterable[PredictionRecord], icl: Iterable[PredictionRecord]
 def analyze(matrices: Dict[Tuple[str, int], ContrastMatrix], mdgs: Optional[Dict[str, float]] = None,
             sensitivity_M: Optional[Dict[str, int]] = None, exclude_n200: bool = False,
             alpha: float = 0.05) -> List[Dict[str, Any]]:
-    """Six-contrast Holm table (four without N=200: the pre-registered sensitivity family, L-15).
+    """Five-contrast Holm table (three without N=200: the pre-registered sensitivity family, L-15, L-45).
     `mdgs`: optional {cell_name: MDG} frozen from the validation-split runs (D-12).
     `sensitivity_M`: optional {task: M} (training-set size) adding the finite-population-corrected
     unadjusted p and 95% CI beside the primary one (plan section 2)."""
     ns = tuple(n for n in NS if not (exclude_n200 and n == 200))
-    want = {(t, n) for t in TASKS for n in ns}
+    want = {(t, n) for t in TASKS for n in ns if (t, n) not in DROPPED_CELLS}
     if set(matrices) != want:
         raise ContrastError(f"need exactly the contrasts {sorted(want)}; got {sorted(matrices)}")
     results, margins = {}, {}
@@ -253,7 +254,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     b.add_argument("--ft-runs", type=int, default=1)
     b.add_argument("--icl-runs", type=int, default=1, help="2 for a stochastic arm (D-17)")
     b.add_argument("--out", required=True)
-    t = sub.add_parser("table", help="six matrices -> Holm table (JSON); this step is unblinded")
+    t = sub.add_parser("table", help="five matrices -> Holm table (JSON); this step is unblinded")
     t.add_argument("matrices", nargs="+")
     t.add_argument("--exclude-n200", action="store_true")
     t.add_argument("--mdgs", default=None, help="JSON {cell: MDG} from the validation-split runs")

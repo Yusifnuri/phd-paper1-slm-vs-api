@@ -4,7 +4,7 @@ Implements, as specified in docs/foundation/STATISTICAL_ANALYSIS_PLAN.md:
   1. crossed items x replicates paired contrast (ANOVA variance components, Satterthwaite df),
      optional finite-population correction (sections 1-2 of the plan; identical to
      power_sim2.py::a3, proven numerically in tests/analysis/test_inference.py);
-  2. Holm adjustment over the 6-contrast family;
+  2. Holm adjustment over the 5-contrast family (L-45);
   3. two-stage percentile bootstrap (replicates, then items) with a fixed seed;
   4. minimal detectable gap from variance components;
   5. cost model: cost per correct, marginal and per-correct break-even Q*, utilisation u,
@@ -114,7 +114,7 @@ def crossed_contrast(d: np.ndarray, f: Optional[float] = None, level: float = 0.
 # --------------------------------------------------------------------------------------
 # 2. Holm over the confirmatory family
 # --------------------------------------------------------------------------------------
-FAMILY_SIZE = 6
+FAMILY_SIZE = 5  # L-45: BillSum N=3000 is not a cell of the study
 
 
 def holm_adjust(p_values: Sequence[float]) -> np.ndarray:
@@ -134,8 +134,8 @@ def holm_adjust(p_values: Sequence[float]) -> np.ndarray:
 
 def holm_family(p_by_contrast: Dict[str, float], alpha: float = 0.05,
                 expected_size: int = FAMILY_SIZE) -> Dict[str, Dict[str, float]]:
-    """Holm over the named contrasts. The pre-registered family has 6 members
-    ({BANKING77, BillSum} x N in {200, 1000, 3000}); a different size raises, because a silently
+    """Holm over the named contrasts. The pre-registered family has 5 members
+    (BANKING77 x N in {200, 1000, 3000} and BillSum x N in {200, 1000}); a different size raises, because a silently
     smaller family would change the multiplicity correction."""
     if len(p_by_contrast) != expected_size:
         raise ValueError(f"family must have {expected_size} contrasts, got {len(p_by_contrast)}")
@@ -192,7 +192,8 @@ def minimal_detectable_gap(s2_item: float, s2_rep: float, s2_res: float, n: int,
                            alpha: float = 0.0083, power: float = 0.80, f: Optional[float] = None,
                            two_sided: bool = True) -> float:
     """Smallest |delta| with power >= `power` (same units as the components' square root).
-    alpha defaults to the first-step Holm-6 level 0.05/6 ~ 0.0083 used in the plan's power tables."""
+    alpha defaults to 0.05/6 ~ 0.0083, the level of the plan's power tables (computed for six contrasts; for the
+    five of L-45 the first Holm step is 0.01, so these tables are conservative)."""
     hi = 5 * math.sqrt(_var_df(s2_item, s2_rep, s2_res, n, R, f)[0]) or 1e-9
     while power_at(hi, s2_item, s2_rep, s2_res, n, R, alpha, f, two_sided) < power:
         hi *= 2
@@ -339,8 +340,8 @@ def decide_family(results: Dict[str, CrossedResult], margins: Dict[str, float],
                   mdgs: Optional[Dict[str, float]] = None, alpha: float = 0.05,
                   no_equality: Sequence[str] = (),
                   expected_size: int = FAMILY_SIZE) -> Dict[str, Dict[str, object]]:
-    """Holm over the 6 contrasts, then classify each. `margins[name]`: 0.03 (accuracy, BANKING77) or the
-    ROUGE-L margin; `expected_size=4` gives the pre-registered sensitivity family without N=200 (L-15); contrast names in `no_equality` (BillSum) never receive the descriptive 'practically
+    """Holm over the 5 contrasts, then classify each. `margins[name]`: 0.03 (accuracy, BANKING77) or the
+    ROUGE-L margin; `expected_size=3` gives the pre-registered sensitivity family without N=200 (L-15); contrast names in `no_equality` (BillSum) never receive the descriptive 'practically
     equal' flag."""
     holm = holm_family({k: r.p for k, r in results.items()}, alpha, expected_size)
     return {k: dict(classify_contrast(r, holm[k]["p_holm"], margins[k], None if mdgs is None else mdgs.get(k),

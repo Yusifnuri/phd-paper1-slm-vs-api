@@ -49,7 +49,7 @@ def _flag(v: Optional[bool]) -> str:
 
 
 def contrast_table(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """Header + string rows for the six-contrast table."""
+    """Header + string rows for the five-contrast table."""
     header = ["Task", "N", "Items", "R", "Delta (points)", "95% CI", "99.2% CI", "p (unadj.)", "p (Holm)",
               "Decision", "Practically equal (descr.)", "Underpowered a priori", "Note"]
     body = []

@@ -201,11 +201,15 @@ def test_unparseable_counts_as_wrong():
     assert bc.score_of(bad, "accuracy") == 0.0 and bc.score_of(r, "accuracy") == 1.0
 
 
-# ---- six-contrast table --------------------------------------------------------------------------
-def _six(gaps, nI=400, R=5):
+# ---- five-contrast table --------------------------------------------------------------------------
+def _cells():
+    return [(t, n) for t in bc.TASKS for n in bc.NS if (t, n) not in bc.DROPPED_CELLS]
+
+
+def _five(gaps, nI=400, R=5):
     ms = {}
-    for t in bc.TASKS:
-        for k, n in enumerate(bc.NS):
+    for t, n in _cells():
+            k = bc.NS.index(n)
             ft, icl = synth(gaps[(t, n)], nI=nI, R=R, seed=10 * k + (t == "billsum"), task=t, n=n,
                             rouge=(t == "billsum"))
             ms[(t, n)] = bc.build_matrix(ft, icl, t, n, "accuracy" if t == "banking77" else "rouge_l")
@@ -213,14 +217,14 @@ def _six(gaps, nI=400, R=5):
 
 
 def test_analyze_labels_holm_and_never_equivalent():
-    gaps = {(t, n): 0.0 for t in bc.TASKS for n in bc.NS}
+    gaps = {c: 0.0 for c in _cells()}
     gaps[("banking77", 1000)] = 0.10      # clear FT win
-    gaps[("billsum", 3000)] = -0.10       # clear ICL win
-    rows = bc.analyze(_six(gaps), sensitivity_M={"banking77": 9003})
+    gaps[("billsum", 1000)] = -0.10       # clear ICL win
+    rows = bc.analyze(_five(gaps), sensitivity_M={"banking77": 9003})
     by = {r["cell"]: r for r in rows}
-    assert len(rows) == 6 and [r["cell"] for r in rows][:3] == ["banking77_N200", "banking77_N1000", "banking77_N3000"]
+    assert len(rows) == 5 and "billsum_N3000" not in by and [r["cell"] for r in rows][:3] == ["banking77_N200", "banking77_N1000", "banking77_N3000"]
     assert by["banking77_N1000"]["label"] == "FT better"
-    assert by["billsum_N3000"]["label"] == "ICL better"
+    assert by["billsum_N1000"]["label"] == "ICL better"
     assert {by[c]["label"] for c in by} <= {"FT better", "ICL better", "inconclusive"}
     assert all(r["p_holm"] >= r["p"] for r in rows)
     assert all(r["practically_equal_descriptive"] is False for r in rows if r["task"] == "billsum")
@@ -230,11 +234,11 @@ def test_analyze_labels_holm_and_never_equivalent():
 
 
 def test_analyze_family_size_checks():
-    ms = _six({(t, n): 0.0 for t in bc.TASKS for n in bc.NS}, nI=100, R=3)
+    ms = _five({c: 0.0 for c in _cells()}, nI=100, R=3)
     with pytest.raises(bc.ContrastError, match="exactly"):
         bc.analyze({k: v for k, v in ms.items() if k != ("billsum", 200)})
     rows = bc.analyze({k: v for k, v in ms.items() if k[1] != 200}, exclude_n200=True)
-    assert len(rows) == 4
+    assert len(rows) == 3
     with pytest.raises(bc.ContrastError, match="metric"):
         bad = dict(ms)
         m = ms[("billsum", 200)]
@@ -244,10 +248,10 @@ def test_analyze_family_size_checks():
 
 # ---- report tables ---------------------------------------------------------------------------------
 def test_contrast_tables_markdown_and_csv(tmp_path):
-    rows = bc.analyze(_six({(t, n): 0.01 for t in bc.TASKS for n in bc.NS}, nI=150, R=4))
+    rows = bc.analyze(_five({c: 0.01 for c in _cells()}, nI=150, R=4))
     t = rt.contrast_table(rows)
     md, csv_text = rt.to_markdown(t), rt.to_csv(t)
-    assert md.count("\n| ") == 6 and len(csv_text.strip().split("\n")) == 7
+    assert md.count("\n| ") == 5 and len(csv_text.strip().split("\n")) == 6
     assert "equivalent" not in md.lower() and "equivalent" not in csv_text.lower()
     paths = rt.write_tables(t, str(tmp_path), "contrasts")
     assert all(Path(p).exists() for p in paths)

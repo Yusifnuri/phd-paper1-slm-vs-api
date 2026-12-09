@@ -104,12 +104,12 @@ def test_holm_matches_repo_and_hand_example():
         assert np.allclose(inf.holm_adjust(q), repo_holm(q))
 
 
-def test_holm_family_requires_six():
-    names = ["b77_200", "b77_1000", "b77_3000", "bs_200", "bs_1000", "bs_3000"]
-    out = inf.holm_family(dict(zip(names, [0.001, 0.2, 0.9, 0.009, 0.01, 0.6])))
-    assert out["b77_200"]["p_holm"] == pytest.approx(0.006) and out["b77_200"]["reject"]
-    assert out["bs_200"]["p_holm"] == pytest.approx(0.045) and out["bs_200"]["reject"]
-    assert out["bs_1000"]["p_holm"] == pytest.approx(0.045)  # monotone: max(4*0.01, 5*0.009)
+def test_holm_family_requires_five():
+    names = ["b77_200", "b77_1000", "b77_3000", "bs_200", "bs_1000"]
+    out = inf.holm_family(dict(zip(names, [0.001, 0.2, 0.9, 0.009, 0.01])))
+    assert out["b77_200"]["p_holm"] == pytest.approx(0.005) and out["b77_200"]["reject"]
+    assert out["bs_200"]["p_holm"] == pytest.approx(0.036) and out["bs_200"]["reject"]
+    assert out["bs_1000"]["p_holm"] == pytest.approx(0.036)  # monotone: max(3*0.01, 4*0.009)
     assert not out["b77_1000"]["reject"]
     with pytest.raises(ValueError):
         inf.holm_family({"a": 0.01, "b": 0.02})
@@ -237,26 +237,25 @@ def _res(mean, se, df=30.0):
 
 def test_decision_rule_labels():
     results = {"b77_200": _res(0.06, 0.01), "b77_1000": _res(-0.05, 0.008), "b77_3000": _res(0.002, 0.003),
-               "bs_200": _res(0.003, 0.02), "bs_1000": _res(0.0001, 0.0003), "bs_3000": _res(0.02, 0.005)}
+               "bs_200": _res(0.003, 0.02), "bs_1000": _res(0.0001, 0.0003)}
     margins = {k: (0.03 if k.startswith("b77") else 0.01) for k in results}
     mdgs = {"b77_200": 0.05, "b77_1000": 0.02}
-    out = inf.decide_family(results, margins, mdgs, no_equality=["bs_200", "bs_1000", "bs_3000"])
+    out = inf.decide_family(results, margins, mdgs, no_equality=["bs_200", "bs_1000"])
     assert out["b77_200"]["label"] == "FT better" and out["b77_1000"]["label"] == "ICL better"
     assert out["b77_3000"]["label"] == "inconclusive" and out["b77_3000"]["practically_equal_descriptive"]
     assert out["bs_200"]["label"] == "inconclusive" and not out["bs_200"]["practically_equal_descriptive"]
     assert out["bs_1000"]["label"] == "inconclusive" and not out["bs_1000"]["practically_equal_descriptive"]
     assert out["b77_200"]["underpowered_a_priori"] is True and out["b77_1000"]["underpowered_a_priori"] is False
-    assert out["bs_3000"]["label"] == "FT better"
     assert {o["label"] for o in out.values()} <= {"FT better", "ICL better", "inconclusive"}
     assert "equivalent" not in json.dumps(out, default=str).lower().replace("practically_equal", "")
 
 
 def test_unadjusted_significance_not_enough_under_holm():
-    # the smallest of six p-values is multiplied by 6: p about 0.01 is below 0.05 but Holm p about 0.06
-    res = {f"c{i}": _res(0.005, 0.01) for i in range(5)}
-    res["c5"] = _res(0.027, 0.01)
+    # the smallest of five p-values is multiplied by 5: p about 0.01 is below 0.05 but Holm p above it
+    res = {f"c{i}": _res(0.005, 0.01) for i in range(4)}
+    res["c4"] = _res(0.027, 0.01)
     out = inf.decide_family(res, {k: 0.03 for k in res})
-    assert out["c5"]["p"] < 0.05 and out["c5"]["p_holm"] >= 0.05 and out["c5"]["label"] == "inconclusive"
+    assert out["c4"]["p"] < 0.05 and out["c4"]["p_holm"] >= 0.05 and out["c4"]["label"] == "inconclusive"
 
 
 def test_holm_rejects_nan_and_out_of_range():
@@ -268,9 +267,9 @@ def test_holm_rejects_nan_and_out_of_range():
         holm_adjust([0.5, 1.5])
 
 
-def test_decide_family_four_contrast_sensitivity():
+def test_decide_family_three_contrast_sensitivity():
     import numpy as np
     from analysis.inference import crossed_contrast, decide_family
     r = crossed_contrast(np.random.default_rng(0).normal(size=(50, 5)))
-    out = decide_family({f"k{i}": r for i in range(4)}, {f"k{i}": 0.03 for i in range(4)}, expected_size=4)
-    assert len(out) == 4
+    out = decide_family({f"k{i}": r for i in range(3)}, {f"k{i}": 0.03 for i in range(3)}, expected_size=3)
+    assert len(out) == 3

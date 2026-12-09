@@ -47,6 +47,12 @@ def test_config_list_counts_replicates_and_random_pool_condition():
         rf.make_config(KNN_KEY, ARMS[KNN_KEY], 0)
 
 
+def test_dropped_billsum_cell_gets_no_final_runs():
+    key = "billsum|fake/model|icl_retrieved|n{}|random"
+    cfgs = rf.list_configs({key.format(n): {"k": 1} for n in (1000, 3000)})
+    assert {c["n"] for c in cfgs} == {1000} and len(cfgs) == 5
+
+
 def test_written_configs_are_found_by_hash_prefix(frozen, tmp_path):
     out = tmp_path / "final_configs.json"
     assert rf.write_final_configs(frozen, out) == 19
