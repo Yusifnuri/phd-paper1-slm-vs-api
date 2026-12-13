@@ -19,4 +19,4 @@ for P in openai anthropic; do
       --cache-dir runs/emb_cache 2>&1 | grep -vE "Warning|warn|it/s" | tail -4
   done
 done
-echo "DONE: tell Claude; results are in $O"
+echo "DONE: results are in $O"

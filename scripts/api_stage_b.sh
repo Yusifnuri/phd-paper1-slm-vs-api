@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # API stage B (protocol section 14, S3): choose k for the two APIs on BANKING77 VALIDATION rows.
-# Run it in YOUR terminal where OPENAI_API_KEY and ANTHROPIC_API_KEY are set. The test split is never read.
+# Run it in YOUR terminal where OPENAI_API_KEY is set (PROVIDERS="openai anthropic" adds Claude Haiku). The test split is never read.
 #   S0  dry run: cost of the whole grid, no call
 #   T   temperature=0 acceptance, 50 items per provider (a rejected request is not billed)
 #   S3  k in {4,8,16,32,64} at N=200, 1,000, 3,000, batch mode (half price), then one grid-edge extension
@@ -8,11 +8,12 @@
 # Expected spend about USD 2 in total (estimate); every configuration also has its own hard budget gate.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-: "${OPENAI_API_KEY:?set OPENAI_API_KEY in this terminal first}"
-: "${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in this terminal first}"
 PY=.venv-api/bin/python
 O=runs/api_stage_b; mkdir -p $O/logs
-NS="200 1000 3000"; KS="4 8 16 32 64"; PROVIDERS="openai anthropic"
+NS="200 1000 3000"; KS="4 8 16 32 64"; PROVIDERS="${PROVIDERS:-openai}"   # GPT-6 Luna only (deviation 1); Haiku is secondary and not run
+case " $PROVIDERS " in *" openai "*) : "${OPENAI_API_KEY:?set OPENAI_API_KEY in this terminal first}";; esac
+case " $PROVIDERS " in *" anthropic "*) : "${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in this terminal first}";; esac
+export PROVIDERS
 
 for N in $NS; do
   D=runs/api_inputs/b77_n$N
@@ -34,11 +35,12 @@ for P in $PROVIDERS; do for N in $NS; do for K in $KS; do
     > $O/logs/dry_${P}_n${N}_k${K}.log 2>&1 || { echo "dry run failed:"; tail -5 $O/logs/dry_${P}_n${N}_k${K}.log; exit 1; }
 done; done; done
 $PY - <<'PY' || exit 1
-import glob, json
-usd = sum(json.load(open(f))["usd_batch_ceiling"] for f in glob.glob("runs/api_stage_b/*_n*_k*.jsonl.estimate.json"))
+import glob, json, os
+usd = sum(json.load(open(f))["usd_batch_ceiling"] for f in glob.glob("runs/api_stage_b/*_n*_k*.jsonl.estimate.json")
+          if os.path.basename(f).split("_")[0] in os.environ["PROVIDERS"].split())
 print(f"whole grid, batch price, upper estimate: USD {usd:.2f}")
 if usd > 4:
-    raise SystemExit("more than USD 4: stop and tell Claude")
+    raise SystemExit("more than USD 4: stop and report it")
 PY
 read -r -p "Continue with paid calls? [y/N] " ok; [ "$ok" = y ] || exit 0
 
@@ -71,4 +73,4 @@ while read -r P N K; do
   run $P $N $K $O/${P}_n${N}_k${K}.jsonl $O/config_$P.yaml --mode batch --approve-spend > $O/logs/${P}_n${N}_k${K}.log 2>&1 \
     || echo "FAILED: $P n$N k$K"
 done < $O/extensions.txt
-$PY scripts/select_api_k.py --dir $O --inputs runs/api_inputs --out $O/selection.json && echo "DONE: tell Claude"
+$PY scripts/select_api_k.py --dir $O --inputs runs/api_inputs --out $O/selection.json && echo "DONE: selection written to $O/selection.json"
