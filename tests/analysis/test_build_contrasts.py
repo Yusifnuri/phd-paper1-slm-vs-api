@@ -277,3 +277,27 @@ def test_cost_table_fieller_status():
                 var_denominator=(0.001) ** 2, var_c_train=0.01)]
     t = rt.cost_table(inp)
     assert t["rows"][0][4] == "no break-even in range"
+
+
+def test_random_pool_runs_do_not_enter_the_n200_cell():
+    ft, icl = synth(0.03, nI=50, R=3, n=200)
+    extra = [PredictionRecord.from_dict({**r.to_dict(), "run_id": r.run_id + "-random",
+                                         "extra": {**r.extra, "sampling": "random"}}) for r in ft]
+    m = bc.build_matrix(ft + extra, icl, "banking77", 200)
+    assert m.d.shape == (50, 3)
+
+
+def test_billsum_cell_not_run_stays_in_the_holm_family():
+    ms = {}
+    for task, n in (("banking77", 200), ("banking77", 1000), ("banking77", 3000)):
+        ft, icl = synth(0.03, nI=200, R=5, task=task, n=n)
+        ms[(task, n)] = bc.build_matrix(ft, icl, task, n)
+    skipped = [("billsum", 200), ("billsum", 1000)]
+    rows = bc.analyze(ms, not_run=skipped)
+    assert len(rows) == 3
+    want = bc.inf.holm_adjust([r["p"] for r in rows] + [1.0, 1.0])[:3]  # the two cells not run count as p = 1
+    assert np.allclose([r["p_holm"] for r in rows], want)
+    with pytest.raises(bc.ContrastError):
+        bc.analyze(ms, not_run=[("banking77", 200)])
+    with pytest.raises(bc.ContrastError):
+        bc.analyze(ms)

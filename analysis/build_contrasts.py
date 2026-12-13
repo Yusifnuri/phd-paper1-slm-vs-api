@@ -114,7 +114,9 @@ def _arm_by_replicate(records: Iterable[PredictionRecord], label: str, task: str
                       metric: str, runs_per_replicate: int, system: Optional[str],
                       technique: Optional[str]) -> Dict[int, _ArmRep]:
     recs = [r for r in records if r.task == task and r.n_budget == n_budget
-            and (system is None or r.system == system) and (technique is None or r.technique == technique)]
+            and (system is None or r.system == system) and (technique is None or r.technique == technique)
+            # the N=200 cell is class-stratified; the random-pool runs are a separate, exploratory condition
+            and not (task == "banking77" and n_budget == 200 and r.extra.get("sampling") == "random")]
     if not recs:
         raise ContrastError(f"{label}: no records for task={task!r} n_budget={n_budget} "
                             f"system={system!r} technique={technique!r}")
@@ -200,15 +202,18 @@ def build_matrix(ft: Iterable[PredictionRecord], icl: Iterable[PredictionRecord]
 # ---------------------------------------------------------------------------------------
 def analyze(matrices: Dict[Tuple[str, int], ContrastMatrix], mdgs: Optional[Dict[str, float]] = None,
             sensitivity_M: Optional[Dict[str, int]] = None, exclude_n200: bool = False,
-            alpha: float = 0.05) -> List[Dict[str, Any]]:
+            alpha: float = 0.05, not_run: Sequence[Tuple[str, int]] = ()) -> List[Dict[str, Any]]:
     """Five-contrast Holm table (three without N=200: the pre-registered sensitivity family, L-15, L-45).
     `mdgs`: optional {cell_name: MDG} frozen from the validation-split runs (D-12).
     `sensitivity_M`: optional {task: M} (training-set size) adding the finite-population-corrected
     unadjusted p and 95% CI beside the primary one (plan section 2)."""
     ns = tuple(n for n in NS if not (exclude_n200 and n == 200))
     want = {(t, n) for t in TASKS for n in ns if (t, n) not in DROPPED_CELLS}
-    if set(matrices) != want:
-        raise ContrastError(f"need exactly the contrasts {sorted(want)}; got {sorted(matrices)}")
+    skipped = {tuple(c) for c in not_run}
+    if any(t != "billsum" or (t, n) not in want for t, n in skipped):
+        raise ContrastError(f"only BillSum cells of the family can be declared not run: {sorted(skipped)}")
+    if set(matrices) != want - skipped:
+        raise ContrastError(f"need exactly the contrasts {sorted(want - skipped)}; got {sorted(matrices)}")
     results, margins = {}, {}
     for (t, n), m in matrices.items():
         if (t, n) != (m.task, m.n_budget):
@@ -220,7 +225,7 @@ def analyze(matrices: Dict[Tuple[str, int], ContrastMatrix], mdgs: Optional[Dict
         margins[cell_name(t, n)] = MARGIN.get(t, math.nan)
     dec = inf.decide_family(results, margins, mdgs, alpha,
                             no_equality=[cell_name(t, n) for (t, n) in matrices if t in NO_EQUALITY],
-                            expected_size=len(want))
+                            expected_size=len(want), not_run=[cell_name(t, n) for t, n in skipped])
     rows = []
     for (t, n) in sorted(matrices, key=lambda k: (TASKS.index(k[0]), k[1])):
         nm = cell_name(t, n)
@@ -259,6 +264,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     t.add_argument("--exclude-n200", action="store_true")
     t.add_argument("--mdgs", default=None, help="JSON {cell: MDG} from the validation-split runs")
     t.add_argument("--out", required=True)
+    t.add_argument("--billsum-not-run", type=int, nargs="+", default=[], metavar="N",
+                   help="BillSum cells whose API arm was not run: not tested, still counted by Holm (p=1)")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         metric = a.metric or ("accuracy" if a.task == "banking77" else "rouge_l")
@@ -269,7 +276,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     ms = [ContrastMatrix.load(p) for p in a.matrices]
     mdgs = json.load(open(a.mdgs)) if a.mdgs else None
-    rows = analyze({(m.task, m.n_budget): m for m in ms}, mdgs, {"banking77": 9003}, a.exclude_n200)
+    rows = analyze({(m.task, m.n_budget): m for m in ms}, mdgs, {"banking77": 9003}, a.exclude_n200,
+                   not_run=[("billsum", n) for n in a.billsum_not_run])
     with open(a.out, "w") as fh:
         json.dump(rows, fh, indent=1)
     print(f"wrote {a.out}: {len(rows)} contrasts")

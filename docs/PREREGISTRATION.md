@@ -1,4 +1,22 @@
-# Pre-registration (DRAFT v2, not frozen, not registered anywhere)
+# Pre-registration v1 (protocol tag `prereg-v1`, 2026-12-13)
+
+## 0. State at the freeze (2026-12-13; overrides any older statement below)
+
+Where a sentence elsewhere in this file disagrees with this section, this section holds. The older text is kept as the record of how the plan developed. No test row has been read by any experiment (the two hashing loads of section 5.3 point 2 excepted).
+
+**Done since the last pass.** API keys exist and API stages S0-S2 ran on validation rows (L-46); k tuning for the API (S3, `scripts/api_stage_b.sh`), tag B and the API test path are still open. The held-out path was dry-run on real models and validation rows. The blinded variance script exists (`analysis/blinded_variance.py`). The fine-tuned BillSum arms are frozen with the vLLM generation engine. The final adapters (BANKING77 27, BillSum N=200 and 1,000 five each) are trained. An independent re-review (D-20) was run on 2026-12-13 by a separate AI agent, not a human; its findings are answered in L-48.
+
+**Changes decided before the tag (L-48).**
+
+1. **Tuning-bar sensitivity** (section 7.1, D-07) has not been run. If run, it is exploratory and never changes a frozen arm or a confirmatory result.
+2. **R is fixed** at 8 (BANKING77) and 5 (BillSum). The extension to 10 (sections 8, D-10) is dropped. A replicate that keeps failing is reported as missing and is not replaced (D-15).
+3. **BillSum API arm.** It may be unaffordable or not built. A BillSum cell whose API arm is not run is reported as **not tested** and stays in the Holm family with p = 1 (family size stays five); H3 is then not tested.
+4. **Blinding.** The local arms are run on the test items before the API arm is frozen. The test runner neither prints nor stores any held-out score, and the prediction files are not opened or scored until tag B exists, or until the API arm is formally declared not run. The selection rule for the API's k and retriever is the one already frozen here.
+5. **N=200 bracket by rule** is final: no later validation run turns the BANKING77 N=200 cell into a powered one. Random-pool N=200 runs are excluded from that cell.
+6. **LEDGAR** is exploratory and has no fingerprint; it needs one before any LEDGAR test read.
+7. **Packages:** direct pins in `requirements/`, full server list in `requirements/server-pip-freeze-2026-12-13.txt`.
+
+**Limitations known at the freeze.** Training is not bit-reproducible (repeat SD of BANKING77 accuracy 0.55 / 0.67 points, `results/gpu-checks-2026-11-28/`). The BillSum fine-tuned winners sit on the low learning-rate edge (5e-5) and no extension was run. The BANKING77 N=200 arm had a sixth trial (edge rule), an asymmetry in favour of fine-tuning. The assumed BillSum replicate SD (0.2-0.8 ROUGE-L points) is likely too small (a two-replicate pilot gave about 2), so the stated BillSum minimal detectable gaps are optimistic. The request counts and budgets in sections 2.1 and 12 still include BillSum N=3,000 and are upper figures.
 
 **Status.** Rewritten 2026-11-22 from the foundation documents (`docs/foundation/*.md`, the independent review `agents/06c-independent-redteam.md`, `docs/research/spiegelhalter-2026-notes.md`) and the exploratory pilot runs of 2026-11-22 (stage 2, stage-2 rerun, GPU session 3; section 16). **Second pass, 2026-11-22:** brought into line with `docs/foundation/PREREG_DECISIONS.md` (D-01..D-21, `PD`), `DECISION_LOG.md` L-22..L-32 and the pilot results; section 2.1 (new) states the study with and without the commercial API arm; section 16 is rewritten; section 17 now shows the decision for every item. Contradictions that no decision covers are listed in `PREREG_CONSISTENCY.md` section F (cited as `PC-29` and up). **Third pass, 2026-11-27 (L-41):** the API arm is GPT-6 Luna (confirmatory comparator, fixed in advance) plus Claude Haiku 5.5 (secondary, descriptive); Gemini is removed. **Fourth pass, 2026-11-28 (L-42):** the pre-tag list of the independent review `agents/06d-independent-redteam.md` is applied (H2, H4, RQ2, H3, tags, test path, BillSum selection, disclosures); items that need a GPU, the API arm or the researcher are listed in section 16.7. It replaces the draft of 2026-11-21, whose N levels (50, 5,000), 5 replicates, McNemar test, 2 contrasts per task and conditional LEDGAR role are superseded (list in Appendix B).
 

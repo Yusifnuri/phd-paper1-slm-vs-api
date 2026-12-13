@@ -339,11 +339,14 @@ def classify_contrast(result: CrossedResult, p_holm: float, margin: float, mdg: 
 def decide_family(results: Dict[str, CrossedResult], margins: Dict[str, float],
                   mdgs: Optional[Dict[str, float]] = None, alpha: float = 0.05,
                   no_equality: Sequence[str] = (),
-                  expected_size: int = FAMILY_SIZE) -> Dict[str, Dict[str, object]]:
+                  expected_size: int = FAMILY_SIZE,
+                  not_run: Sequence[str] = ()) -> Dict[str, Dict[str, object]]:
     """Holm over the 5 contrasts, then classify each. `margins[name]`: 0.03 (accuracy, BANKING77) or the
     ROUGE-L margin; `expected_size=3` gives the pre-registered sensitivity family without N=200 (L-15); contrast names in `no_equality` (BillSum) never receive the descriptive 'practically
     equal' flag."""
-    holm = holm_family({k: r.p for k, r in results.items()}, alpha, expected_size)
+    p_values = {k: r.p for k, r in results.items()}
+    p_values.update({k: 1.0 for k in not_run})  # a cell that was not run keeps its place in the family
+    holm = holm_family(p_values, alpha, expected_size)
     return {k: dict(classify_contrast(r, holm[k]["p_holm"], margins[k], None if mdgs is None else mdgs.get(k),
                                       alpha, k not in no_equality),
                     p=r.p, df=r.df, ci99_2=r.ci(0.992))

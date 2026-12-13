@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
@@ -157,7 +158,7 @@ def _finish(records: List[Dict[str, Any]], config: Mapping[str, Any], items: Seq
     for j, (r, it) in enumerate(zip(records, items)):
         r["item_id"] = it.item_id
         r["extra"].update({"split": split, "replicate": config["replicate"], "pool_seed": config["pool_seed"],
-                           "pool_hash": data.indices_hash(pool.indices)})
+                           "pool_hash": data.indices_hash(pool.indices), "sampling": config["sampling"]})
         if dup is not None:
             r["extra"]["max_jaccard_to_pool"] = dup[j][0]
     return records
@@ -379,7 +380,10 @@ def run_config(config: Mapping[str, Any], paths: Paths, *, adapter_dir: Optional
         loader=loader, rerun_reason=rerun_reason, rerun_detail=rerun_detail)
 
     items = items_from(config["task"], read.data)
-    records = _finish(predict(items), config, items, pool, split)
+    started = time.monotonic()
+    raw = predict(items)
+    predict_seconds = round(time.monotonic() - started, 3)  # serving time for the cost model (H4)
+    records = _finish(raw, config, items, pool, split)
     from src.eval.schema import PredictionRecord, check_run_consistency
     check_run_consistency([PredictionRecord.from_dict(r) for r in records])
 
@@ -394,7 +398,9 @@ def run_config(config: Mapping[str, Any], paths: Paths, *, adapter_dir: Optional
         score = {"accuracy": sum(r["parse_ok"] and r["parsed"] == r["gold"] for r in records) / len(records)}
     summary = {"status": "ok", "config_hash": cfg_hash, "run_id": _rid(config), "split": split,
                "ledger_run_id": read.record["run_id"], "n_eval": len(records),
-               "n_unparseable": sum(not r["parse_ok"] for r in records), **score,
+               "n_unparseable": sum(not r["parse_ok"] for r in records), "predict_seconds": predict_seconds,
+               # held-out scores are neither printed nor stored until the API arm is frozen (tag B)
+               **(score if split == SPLIT_DRY else {}),
                "predictions": pred_path.name, "adapter_sha256": adapter_hashes,
                "git_commit": read.record["git_commit"], "timestamp_utc": env.utc_now()}
     with open(paths.out_dir / "final_runs.jsonl", "a", encoding="utf-8") as fh:
