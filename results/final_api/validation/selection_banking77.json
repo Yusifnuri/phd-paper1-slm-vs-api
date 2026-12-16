@@ -1,0 +1,42 @@
+{
+ "openai|n200": {
+  "k": 32,
+  "val_accuracy": 0.87,
+  "per_k": {
+   "4": 0.835,
+   "8": 0.84,
+   "16": 0.865,
+   "32": 0.87,
+   "64": 0.865
+  },
+  "at_grid_edge": false,
+  "extend_with": null
+ },
+ "openai|n1000": {
+  "k": 64,
+  "val_accuracy": 0.9,
+  "per_k": {
+   "4": 0.888,
+   "8": 0.896,
+   "16": 0.895,
+   "32": 0.894,
+   "64": 0.9,
+   "128": 0.898
+  },
+  "at_grid_edge": false,
+  "extend_with": null
+ },
+ "openai|n3000": {
+  "k": 8,
+  "val_accuracy": 0.928,
+  "per_k": {
+   "4": 0.917,
+   "8": 0.928,
+   "16": 0.926,
+   "32": 0.928,
+   "64": 0.916
+  },
+  "at_grid_edge": false,
+  "extend_with": null
+ }
+}

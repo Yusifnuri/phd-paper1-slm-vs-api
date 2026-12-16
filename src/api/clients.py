@@ -299,7 +299,9 @@ class OpenAIClient(ChatClient):
             else:
                 out.append(BatchResult(line["custom_id"], None, error=json.dumps(line.get("error") or resp)[:2000]))
         for line in self._read_file(b.get("error_file_id")):
-            out.append(BatchResult(line["custom_id"], None, error=json.dumps(line.get("error"))[:2000]))
+            # Error-file lines often carry "error": null and the reason in the response body (e.g. invalid_prompt).
+            out.append(BatchResult(line["custom_id"], None,
+                                   error=json.dumps(line.get("error") or line.get("response"))[:2000]))
         return out
 
 

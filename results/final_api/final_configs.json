@@ -1,0 +1,2283 @@
+{
+ "configs": {
+  "0cb0fb84e4014652b871cebae9147751e6d5146d9ca7223bab7ea297933e9af4": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 0,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": null,
+     "selection": null,
+     "selection_file_sha256": null,
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "zero_shot",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|zero_shot|n0|none",
+    "arm_sampling": "none",
+    "model": "gpt-6-luna",
+    "n": 0,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "none",
+    "task": "billsum",
+    "technique": "zero_shot",
+    "train_seed": 101
+   },
+   "note": "billsum|gpt-6-luna|zero_shot|n0|none r1 pool=none",
+   "task": "billsum"
+  },
+  "13ad6a534c6ed0f965f4e12ef3c686b6bd90020c2fede614573b452099141c0f": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 6,
+    "replicate": 6,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 106
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r6 pool=random",
+   "task": "banking77"
+  },
+  "1443a9051005d30adc074ffca2d8b09b445ec0a2e9ff964e4384045070d81380": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.3566914369795442,
+       "2": 0.3681426346354328,
+       "3": 0.3717240601973475
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3717240601973475
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n1000|random r1 pool=random",
+   "task": "billsum"
+  },
+  "1e0030b940fac71bad00438682b28c5d6d8d2be97520ae128b9cc7b76b11d477": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r2 pool=random",
+   "task": "banking77"
+  },
+  "267024f7411207c95818fa741297dab64bae85adb2318f245faf93cd9a81d337": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 105
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r5 pool=stratified",
+   "task": "banking77"
+  },
+  "298315acdb9414c24eafdd2495cdb26aac26e5017b976272cf1842af7db53eb3": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 104
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r4 pool=stratified",
+   "task": "banking77"
+  },
+  "2d8405ac81a5e76d24789bf0037148ae7c866fd6bbb31104a05dabd1dc7772d6": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 104
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r4 pool=random",
+   "task": "banking77"
+  },
+  "2dff57ecc02587427deb3f850d2df9207ddc234b62db1c4ee4e8e551a427d1bb": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 8,
+    "replicate": 8,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 108
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r8 pool=stratified",
+   "task": "banking77"
+  },
+  "3e18ebe0a9dfb47c06f3362a0b246b31855d9484400d6a759237f137c5cf2ce7": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r1 pool=random",
+   "task": "banking77"
+  },
+  "3ea3039d36d1c8105cabb52d2d183b8734819b79e35e13dea4628d5e7026a83b": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 105
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r5 pool=random",
+   "task": "banking77"
+  },
+  "41eec1f06b4bd1be59110838e64754faf5483bf7d30947b08a76c11667c883ba": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 6,
+    "replicate": 6,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 106
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r6 pool=stratified",
+   "task": "banking77"
+  },
+  "45b1a8923643c8faf81c59da8ba4441af52f94f341fdf42c0dde4636a5bec7ac": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 7,
+    "replicate": 7,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 107
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r7 pool=random",
+   "task": "banking77"
+  },
+  "4e6919f7d3a45817b743f5da51005a7f8520661b7ec94e16f4f8dacc1325791c": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 6,
+    "replicate": 6,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 106
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r6 pool=random",
+   "task": "banking77"
+  },
+  "50c4815251de582a157ad4e77619c7e8ddd1e89c10eb41ca9ca22a06a2179272": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r2 pool=random",
+   "task": "banking77"
+  },
+  "53c2bdf4baec7707ccce9ef23dff74c416e90862da93057361a256320b3100ae": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r1 pool=stratified",
+   "task": "banking77"
+  },
+  "60d8908afdb6d1ef06f6475d0203cced01c917a1bbb44b2c3621fd0aa6eb01ca": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 8,
+    "replicate": 8,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 108
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r8 pool=random",
+   "task": "banking77"
+  },
+  "61e0d07505f3f6bc01a5c5a4fb87595728a13763ba3639008ad18b6d1f342386": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.34367414693491793,
+       "2": 0.35412281995397804,
+       "3": 0.3628679840518631
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3628679840518631
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n200|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n200|random r1 pool=random",
+   "task": "billsum"
+  },
+  "7b341bc50623be114057f57efb77bc5b6519d03ef6696ae8ba9d8eed74575571": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 0,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": null,
+     "selection": null,
+     "selection_file_sha256": null,
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "zero_shot",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|zero_shot|n0|none",
+    "arm_sampling": "none",
+    "model": "gpt-6-luna",
+    "n": 0,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "none",
+    "task": "banking77",
+    "technique": "zero_shot",
+    "train_seed": 101
+   },
+   "note": "banking77|gpt-6-luna|zero_shot|n0|none r1 pool=none",
+   "task": "banking77"
+  },
+  "7cb115e69b233fa3c7b7aba770972baf61037737400b464b870c2a1feee6e6f1": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r2 pool=stratified",
+   "task": "banking77"
+  },
+  "8c82f56f091cb54b077e08d90d00ce59c082dfc64911368f8c9bb08a102cb8b5": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.3566914369795442,
+       "2": 0.3681426346354328,
+       "3": 0.3717240601973475
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3717240601973475
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 104
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n1000|random r4 pool=random",
+   "task": "billsum"
+  },
+  "9512d7b204a69601fc0c9142127416214964ece1a576be2289e4507878a7de6b": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.34367414693491793,
+       "2": 0.35412281995397804,
+       "3": 0.3628679840518631
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3628679840518631
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n200|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 105
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n200|random r5 pool=random",
+   "task": "billsum"
+  },
+  "acc333d5f80a8e3b613e1c9b9c9be7baf932d5c26d6c236b5a1cb57b49ac0e19": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 7,
+    "replicate": 7,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 107
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r7 pool=random",
+   "task": "banking77"
+  },
+  "af3ca1139623c02b1a43fd1ac0799011001ee8f23f14668716d995767e69e1e0": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.3566914369795442,
+       "2": 0.3681426346354328,
+       "3": 0.3717240601973475
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3717240601973475
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n1000|random r3 pool=random",
+   "task": "billsum"
+  },
+  "b7b882410ead69595fb619031c65b11d8d263f196f66523425f74800d9f90ef3": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r2 pool=random",
+   "task": "banking77"
+  },
+  "b9a1f633ff69ca927f937c13060e114733fd91c8a4d8fb15a34359f9d772866f": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r3 pool=random",
+   "task": "banking77"
+  },
+  "bf1439ee68729b529f003a46522a30f3e9bdd42603ae1c3aea58df6ccfa2e24b": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.3566914369795442,
+       "2": 0.3681426346354328,
+       "3": 0.3717240601973475
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3717240601973475
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n1000|random r2 pool=random",
+   "task": "billsum"
+  },
+  "c0477f2727d21f5a57d78332610b1a496bc82018457c2842c451879296130b6e": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r3 pool=random",
+   "task": "banking77"
+  },
+  "c5724d6e0e73150ca4b2482434bb80331204f04d05ac60c59a1880dda5daece2": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 105
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r5 pool=random",
+   "task": "banking77"
+  },
+  "caf628d40b68aa8b0a0eca5fde986fac6c60368f42a45b5ae28a473e399f688a": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.34367414693491793,
+       "2": 0.35412281995397804,
+       "3": 0.3628679840518631
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3628679840518631
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n200|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n200|random r3 pool=random",
+   "task": "billsum"
+  },
+  "d550c75fb3c84afae56147042bbe73a697216e1938c062948630d0a8fd1508f5": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r3 pool=random",
+   "task": "banking77"
+  },
+  "db1d77c39de5a3c2d5915bd95a1ba55fc23f1b99422ae6a0daeb78b6efc2e8e3": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 3,
+    "replicate": 3,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 103
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r3 pool=stratified",
+   "task": "banking77"
+  },
+  "dd90479fbd63789ac907cc9236f0c370700d87289fe535879cc0e9f3508c238b": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 8,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 8,
+      "per_k": {
+       "16": 0.926,
+       "32": 0.928,
+       "4": 0.917,
+       "64": 0.916,
+       "8": 0.928
+      },
+      "val_accuracy": 0.928
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n3000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 3000,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n3000|random r1 pool=random",
+   "task": "banking77"
+  },
+  "df4f1dba55a4b3029495923b064f913f7ffe026fc07859bb0692ce0798732fa7": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.3566914369795442,
+       "2": 0.3681426346354328,
+       "3": 0.3717240601973475
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3717240601973475
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 5,
+    "replicate": 5,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 105
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n1000|random r5 pool=random",
+   "task": "billsum"
+  },
+  "e1f412f877e00e049525390a3fdae1b96948f1f17ddfe6c42f1c496c3635b3b2": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 104
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r4 pool=random",
+   "task": "banking77"
+  },
+  "e25f15bfa8ca7c9982771904418893e449ffb9ed7bc2d258804211b66aba1161": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 1,
+    "replicate": 1,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 101
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r1 pool=random",
+   "task": "banking77"
+  },
+  "e402e0ea8889952956a8cf7cf703bfe4a5f16d8a6c9d01ae6c8a8ca6bd07301f": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.34367414693491793,
+       "2": 0.35412281995397804,
+       "3": 0.3628679840518631
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3628679840518631
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n200|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 2,
+    "replicate": 2,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 102
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n200|random r2 pool=random",
+   "task": "billsum"
+  },
+  "e7151d1e07fc5f9b10540912e7214b1a72dc7dc7f3132a50ced82926db62f499": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 64,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 64,
+      "per_k": {
+       "128": 0.898,
+       "16": 0.895,
+       "32": 0.894,
+       "4": 0.888,
+       "64": 0.9,
+       "8": 0.896
+      },
+      "val_accuracy": 0.9
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n1000|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 1000,
+    "pool_seed": 8,
+    "replicate": 8,
+    "sampling": "random",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 108
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n1000|random r8 pool=random",
+   "task": "banking77"
+  },
+  "f4212f409767279f87ae87401c86f82fc10c726b4d245abfc1f207f069f9eeba": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 3,
+     "max_output_tokens": 1024,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "tfidf",
+     "selection": {
+      "at_grid_edge": true,
+      "k": 3,
+      "per_k": {
+       "1": 0.34367414693491793,
+       "2": 0.35412281995397804,
+       "3": 0.3628679840518631
+      },
+      "retriever": "tfidf",
+      "val_rouge_l": 0.3628679840518631
+     },
+     "selection_file_sha256": "bbab6d8168c323ef64aa8782e2d00ebc9799d754f6f0f657a865a01893e89ae8",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "e0047de4c90c554cb0d4d1c2c2ef4348ffdde192cbe6c17694a19bd1df864b58",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "summarisation"
+    },
+    "arm_key": "billsum|gpt-6-luna|icl_retrieved|n200|random",
+    "arm_sampling": "random",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 4,
+    "replicate": 4,
+    "sampling": "random",
+    "task": "billsum",
+    "technique": "icl_retrieved",
+    "train_seed": 104
+   },
+   "note": "billsum|gpt-6-luna|icl_retrieved|n200|random r4 pool=random",
+   "task": "billsum"
+  },
+  "fefccccad1899cc27336f2e66b47970ab5f1af5e05d7cd6cea9049bc07586434": {
+   "arm_family": "B",
+   "config": {
+    "arm": {
+     "k": 32,
+     "max_output_tokens": 32,
+     "mode": "batch",
+     "model_id": "gpt-6-luna",
+     "provider": "openai",
+     "reasoning_effort": "none",
+     "retriever": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+     "selection": {
+      "at_grid_edge": false,
+      "k": 32,
+      "per_k": {
+       "16": 0.865,
+       "32": 0.87,
+       "4": 0.835,
+       "64": 0.865,
+       "8": 0.84
+      },
+      "val_accuracy": 0.87
+     },
+     "selection_file_sha256": "532fc9a40cd1d45b2132e4b54cb59030cbefa7851cf9f8464e849bc8e5817850",
+     "spec": {
+      "batch_discount": 0.5,
+      "chars_per_token": 4.0,
+      "input_usd_per_mtok": 0.1,
+      "logprobs": false,
+      "model_id": "gpt-6-luna",
+      "model_id_confirmed": true,
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-6-luna (only listed snapshot is gpt-6-luna)",
+      "output_usd_per_mtok": 0.5,
+      "price_read_date": "2026-11-27",
+      "price_source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "supports_temperature": true,
+      "thinking_level": null,
+      "token_multiplier": 1.0
+     },
+     "system_prompt_sha256": "9cefa0eb13f0b3113fe075579070f323e813142ea4d5c5592496323b08efd383",
+     "technique": "icl_retrieved",
+     "temperature": 0,
+     "template": "classification"
+    },
+    "arm_key": "banking77|gpt-6-luna|icl_retrieved|n200|stratified",
+    "arm_sampling": "stratified",
+    "model": "gpt-6-luna",
+    "n": 200,
+    "pool_seed": 7,
+    "replicate": 7,
+    "sampling": "stratified",
+    "task": "banking77",
+    "technique": "icl_retrieved",
+    "train_seed": 107
+   },
+   "note": "banking77|gpt-6-luna|icl_retrieved|n200|stratified r7 pool=stratified",
+   "task": "banking77"
+  }
+ },
+ "frozen_arms_sha256": "d3d0d7baf4ccadd644acf769bd6757d29c75f9c85096539c8ce28f7bd3d1e9f4",
+ "schema": 1
+}

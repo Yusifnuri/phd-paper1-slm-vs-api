@@ -22,3 +22,6 @@ anaconda_projects/
 runs/
 frozen_arms.json.lock
 .venv-api/
+
+# Held-out API predictions (backed up to Drive, not committed)
+results/final_api/predictions/

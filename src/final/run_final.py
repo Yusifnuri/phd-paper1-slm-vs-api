@@ -5,8 +5,8 @@
     python -m src.final.run_final run --config-hash <hex> [--adapter-dir DIR]
     python -m src.final.run_final dry-run --config-hash <hex> --out-dir runs/dry [--adapter-dir DIR]
 
-Covers the local arms (fine-tuned, kNN, local ICL). The API arm has no path yet (it is built with the
-API work, before tag B).
+Covers the local arms (fine-tuned, kNN, local ICL). The API arm has its own path through the same gate,
+ledger and configuration identity: src/final/api_arm.py (family B, tag arms-B).
 
 Order of one `run`: build the configuration; refuse if it already produced a prediction file; load
 the train pool and the model (everything that can fail without held-out data); pass every gate of
